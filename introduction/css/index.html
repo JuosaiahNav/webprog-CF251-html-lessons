@@ -3,46 +3,46 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Juosaiah Navida | Varsity &amp; Cyber Dossier (Rev. 1)</title>
+  <title>Juosaiah Navida | Vintage Varsity &amp; Cyber Dossier</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=EB+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
 
   <style>
     :root {
-      --bg-base: #f2ece1;
-      --bg-surface: #fbf8f2;
-      --bg-surface-alt: #e8dfd0;
-      --ink-main: #17211b;
-      --ink-sub: #47524b;
-      --forest: #152b20;
-      --forest-mid: #214030;
-      --crimson: #6a1f24;
-      --brass: #b69146;
-      --brass-soft: rgba(182, 145, 70, 0.22);
-      --line: rgba(21, 43, 32, 0.16);
+      /* Rich Warm Brown & Sepia Vintage Palette */
+      --bg-brown-deep: #241a14;
+      --bg-brown-mid: #32241b;
+      --panel-parchment: #efe5d3;
+      --panel-parchment-hi: #f8f1e4;
+      --ink-dark: #211711;
+      --ink-brown-muted: #5c493b;
+      --espresso: #2c1e16;
+      --mahogany: #6d2922;
+      --brass: #c89d4c;
+      --brass-bright: #e3bc6a;
+      --panel-line: rgba(92, 73, 59, 0.28);
       --cursor-x: 50vw;
-      --cursor-y: 30vh;
-      --glow-color: rgba(182, 145, 70, 0.22);
-      --status-passed: #1e6b3b;
-      --status-enrolled: #4b5563;
+      --cursor-y: 35vh;
+      --spring-ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --status-passed: #256d42;
+      --status-enrolled: #7a4b1e;
     }
 
-    body.evening-hall {
-      --bg-base: #131b16;
-      --bg-surface: #1b2620;
-      --bg-surface-alt: #24332b;
-      --ink-main: #f3ede0;
-      --ink-sub: #c6bfb0;
-      --forest: #0e1a14;
-      --forest-mid: #1a2f24;
-      --crimson: #9b363d;
-      --brass: #d0aa58;
-      --brass-soft: rgba(208, 170, 88, 0.22);
-      --line: rgba(208, 170, 88, 0.24);
-      --glow-color: rgba(208, 170, 88, 0.25);
-      --status-passed: #34a85d;
-      --status-enrolled: #9ca3af;
+    body.dark-archive {
+      --bg-brown-deep: #150f0c;
+      --bg-brown-mid: #201712;
+      --panel-parchment: #281d17;
+      --panel-parchment-hi: #33251d;
+      --ink-dark: #f4ece0;
+      --ink-brown-muted: #cbbba6;
+      --espresso: #120c09;
+      --mahogany: #9e3d33;
+      --brass: #d4aa56;
+      --brass-bright: #f0cb7d;
+      --panel-line: rgba(212, 170, 86, 0.25);
+      --status-passed: #3ca364;
+      --status-enrolled: #e0a458;
     }
 
     * {
@@ -56,86 +56,101 @@
     }
 
     body {
-      background-color: var(--bg-base);
-      color: var(--ink-main);
+      background-color: var(--bg-brown-deep);
+      color: var(--ink-dark);
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       line-height: 1.65;
       min-height: 100vh;
       position: relative;
       overflow-x: hidden;
+      /* Warm brown vignette + dynamic cursor lantern glow */
       background-image:
-        radial-gradient(720px circle at var(--cursor-x) var(--cursor-y), var(--glow-color), transparent 65%),
-        repeating-linear-gradient(
-          0deg,
-          transparent,
-          transparent 39px,
-          rgba(182, 145, 70, 0.04) 39px,
-          rgba(182, 145, 70, 0.04) 40px
-        );
+        radial-gradient(680px circle at var(--cursor-x) var(--cursor-y), rgba(227, 188, 106, 0.22), transparent 62%),
+        radial-gradient(circle at 50% 0%, rgba(109, 41, 34, 0.22), transparent 55%),
+        linear-gradient(180deg, #2b1f18 0%, #211712 50%, #19110d 100%);
       transition: background-color 0.35s ease, color 0.35s ease;
     }
 
-    /* Scroll Progress Bar */
+    /* Vintage Fine Grain & Woven Linen Texture Overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.26;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.55'/%3E%3C/svg%3E");
+      mix-blend-mode: overlay;
+    }
+
+    header, main, footer, .lightbox {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Top Scroll Indicator */
     #scroll-progress {
       position: fixed;
       top: 0;
       left: 0;
       height: 3px;
       width: 0%;
-      background: linear-gradient(90deg, var(--brass), var(--crimson), var(--brass));
+      background: linear-gradient(90deg, var(--brass), var(--mahogany), var(--brass-bright));
       z-index: 10000;
-      transition: width 0.1s linear;
+      transition: width 0.12s linear;
     }
 
-    /* Dynamic Cursor Glow */
+    /* Dynamic Cursor Glow Ring */
     #cursor-glow {
       position: fixed;
       top: 0;
       left: 0;
-      width: 36px;
-      height: 36px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
-      border: 1.5px solid var(--brass);
-      background: radial-gradient(circle, rgba(182, 145, 70, 0.22) 0%, transparent 72%);
+      border: 1.5px solid var(--brass-bright);
+      background: radial-gradient(circle, rgba(227, 188, 106, 0.28) 0%, rgba(200, 157, 76, 0.08) 60%, transparent 78%);
       pointer-events: none;
       transform: translate(-50%, -50%);
       z-index: 9998;
-      transition: width 0.2s ease, height 0.2s ease, border-color 0.2s ease, transform 0.06s linear;
-      box-shadow: 0 0 24px var(--glow-color);
+      box-shadow: 0 0 28px rgba(227, 188, 106, 0.4);
+      transition: width 0.25s var(--spring-ease), height 0.25s var(--spring-ease), border-color 0.25s ease, background 0.25s ease;
     }
 
-    body.cursor-hover #cursor-glow {
-      width: 58px;
-      height: 58px;
-      border-color: var(--crimson);
-      background: radial-gradient(circle, rgba(106, 31, 36, 0.18) 0%, rgba(182, 145, 70, 0.16) 65%, transparent 80%);
+    body.cursor-pop #cursor-glow {
+      width: 64px;
+      height: 64px;
+      border-color: var(--mahogany);
+      background: radial-gradient(circle, rgba(227, 188, 106, 0.34) 0%, rgba(158, 61, 51, 0.16) 65%, transparent 82%);
+      box-shadow: 0 0 36px rgba(227, 188, 106, 0.55);
     }
 
-    /* Collegiate Regimental Ribbon */
+    /* Heritage Brown & Brass Ribbon */
     .ribbon-bar {
       height: 7px;
       background: repeating-linear-gradient(
         90deg,
-        var(--forest) 0px,
-        var(--forest) 44px,
-        var(--brass) 44px,
-        var(--brass) 49px,
-        var(--crimson) 49px,
-        var(--crimson) 71px,
-        var(--brass) 71px,
-        var(--brass) 76px
+        #3a271c 0px,
+        #3a271c 42px,
+        var(--brass) 42px,
+        var(--brass) 47px,
+        var(--mahogany) 47px,
+        var(--mahogany) 68px,
+        var(--brass) 68px,
+        var(--brass) 73px
       );
     }
 
     /* Sticky Header */
     header {
-      background-color: var(--forest);
-      color: #f6f1e7;
+      background-color: rgba(28, 19, 14, 0.94);
+      backdrop-filter: blur(8px);
+      color: #f4ece0;
       border-bottom: 2px solid var(--brass);
       position: sticky;
       top: 0;
       z-index: 200;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
     }
 
     .nav-inner {
@@ -154,21 +169,21 @@
       align-items: center;
       gap: 0.8rem;
       text-decoration: none;
-      color: #f6f1e7;
+      color: #f4ece0;
     }
 
     .crest-emblem {
       width: 42px;
       height: 42px;
       border: 1.5px solid var(--brass);
-      border-radius: 6px;
+      border-radius: 5px;
       display: grid;
       place-items: center;
       font-family: 'Cinzel', serif;
       font-weight: 700;
       font-size: 1rem;
-      color: var(--brass);
-      background: rgba(255, 255, 255, 0.05);
+      color: var(--brass-bright);
+      background: rgba(200, 157, 76, 0.08);
     }
 
     .brand-name {
@@ -182,7 +197,7 @@
       font-size: 0.68rem;
       text-transform: uppercase;
       letter-spacing: 0.14em;
-      color: #decb9f;
+      color: #dec493;
       display: block;
     }
 
@@ -201,7 +216,7 @@
     }
 
     nav a {
-      color: #efe7d6;
+      color: #efe5d3;
       text-decoration: none;
       font-size: 0.78rem;
       font-weight: 600;
@@ -213,63 +228,98 @@
     }
 
     nav a:hover {
-      color: var(--brass);
-      border-bottom-color: var(--brass);
+      color: var(--brass-bright);
+      border-bottom-color: var(--brass-bright);
     }
 
     .mode-toggle {
       background: transparent;
-      color: var(--brass);
+      color: var(--brass-bright);
       border: 1px solid var(--brass);
-      padding: 0.38rem 0.75rem;
+      padding: 0.38rem 0.78rem;
       font-size: 0.74rem;
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       cursor: pointer;
       border-radius: 3px;
-      transition: all 0.2s ease;
+      transition: all 0.25s var(--spring-ease);
     }
 
     .mode-toggle:hover {
       background: var(--brass);
-      color: var(--forest);
+      color: #1c120d;
+      transform: translateY(-1px);
     }
 
     main {
       max-width: 1140px;
       margin: 0 auto;
-      padding: 2.25rem 1.5rem 4.5rem;
+      padding: 2.35rem 1.5rem 4.5rem;
+    }
+
+    /* Shared Vintage Paper Panel Styling + Smooth Pop-Out */
+    .vintage-panel {
+      background-color: var(--panel-parchment);
+      background-image:
+        radial-gradient(circle at top right, rgba(200, 157, 76, 0.12), transparent 55%),
+        repeating-linear-gradient(
+          0deg,
+          transparent,
+          transparent 27px,
+          rgba(110, 79, 53, 0.055) 27px,
+          rgba(110, 79, 53, 0.055) 28px
+        );
+      border: 1px solid var(--panel-line);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 250, 240, 0.45);
+      transition:
+        transform 0.36s var(--spring-ease),
+        box-shadow 0.36s var(--spring-ease),
+        border-color 0.3s ease,
+        background-color 0.3s ease;
+      will-change: transform;
+    }
+
+    .vintage-panel:hover {
+      transform: translateY(-6px) scale(1.012);
+      border-color: var(--brass);
+      background-color: var(--panel-parchment-hi);
+      box-shadow:
+        0 22px 44px rgba(0, 0, 0, 0.42),
+        0 0 24px rgba(227, 188, 106, 0.2),
+        inset 0 1px 0 rgba(255, 252, 245, 0.7);
     }
 
     /* Hero Dossier */
     .hero-dossier {
-      background: var(--bg-surface);
-      border: 1px solid var(--line);
-      border-top: 4px solid var(--forest);
-      padding: 2.2rem;
+      border-top: 4px solid var(--brass);
+      padding: 2.25rem;
       display: grid;
-      grid-template-columns: 230px 1fr;
-      gap: 2.2rem;
+      grid-template-columns: 235px 1fr;
+      gap: 2.25rem;
       align-items: center;
       position: relative;
-      margin-bottom: 3rem;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.07);
+      margin-bottom: 3.1rem;
     }
 
     .hero-dossier::after {
       content: "";
       position: absolute;
-      inset: 6px;
-      border: 1px solid var(--brass-soft);
+      inset: 7px;
+      border: 1px solid rgba(200, 157, 76, 0.28);
       pointer-events: none;
     }
 
     .portrait-box {
-      background: var(--bg-surface-alt);
+      background: #dfd1b8;
       padding: 8px;
       border: 1.5px solid var(--brass);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.25);
+      transition: transform 0.35s var(--spring-ease);
+    }
+
+    .hero-dossier:hover .portrait-box {
+      transform: scale(1.03) rotate(-0.6deg);
     }
 
     .portrait-box img {
@@ -283,8 +333,8 @@
       text-align: center;
       font-family: 'EB Garamond', serif;
       font-style: italic;
-      font-size: 0.88rem;
-      color: var(--ink-sub);
+      font-size: 0.9rem;
+      color: var(--ink-brown-muted);
       margin-top: 0.45rem;
     }
 
@@ -294,7 +344,7 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.16em;
-      color: var(--crimson);
+      color: var(--mahogany);
       border-bottom: 1.5px solid var(--brass);
       padding-bottom: 2px;
       margin-bottom: 0.6rem;
@@ -303,7 +353,7 @@
     .hero-text h1 {
       font-family: 'Playfair Display', serif;
       font-size: clamp(1.9rem, 3.4vw, 2.65rem);
-      color: var(--ink-main);
+      color: var(--ink-dark);
       line-height: 1.15;
       margin-bottom: 0.65rem;
     }
@@ -311,7 +361,7 @@
     .hero-quote {
       font-family: 'EB Garamond', serif;
       font-size: 1.2rem;
-      color: var(--ink-sub);
+      color: var(--ink-brown-muted);
       margin-bottom: 1.3rem;
       max-width: 66ch;
     }
@@ -321,13 +371,19 @@
       grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
       gap: 0.85rem;
       padding-top: 1rem;
-      border-top: 1px solid var(--line);
+      border-top: 1px solid var(--panel-line);
     }
 
     .stat-cell {
-      background: var(--bg-surface-alt);
-      padding: 0.65rem 0.8rem;
+      background: rgba(154, 118, 72, 0.12);
+      padding: 0.65rem 0.85rem;
       border-left: 3px solid var(--brass);
+      transition: transform 0.28s var(--spring-ease), background-color 0.25s ease;
+    }
+
+    .stat-cell:hover {
+      transform: translateY(-3px);
+      background: rgba(200, 157, 76, 0.22);
     }
 
     .stat-cell span {
@@ -335,77 +391,81 @@
       font-size: 0.66rem;
       text-transform: uppercase;
       letter-spacing: 0.12em;
-      color: var(--crimson);
+      color: var(--mahogany);
       font-weight: 700;
     }
 
     .stat-cell strong {
       font-size: 0.88rem;
-      color: var(--ink-main);
+      color: var(--ink-dark);
     }
 
-    /* Section Headers */
+    /* Section Headers on Warm Brown Ground */
     .sec-head {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
       flex-wrap: wrap;
       gap: 0.6rem;
-      border-bottom: 2px solid var(--forest);
-      padding-bottom: 0.5rem;
+      border-bottom: 1.5px solid var(--brass);
+      padding-bottom: 0.55rem;
       margin-bottom: 1.35rem;
     }
 
     .sec-head h2 {
       font-family: 'Playfair Display', serif;
-      font-size: 1.55rem;
-      color: var(--ink-main);
+      font-size: 1.6rem;
+      color: #f5ebd8;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
     }
 
     .sec-note {
       font-family: 'EB Garamond', serif;
       font-style: italic;
-      color: var(--crimson);
-      font-size: 1.02rem;
+      color: var(--brass-bright);
+      font-size: 1.05rem;
     }
 
     /* Filter Pills */
     .pill-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.6rem;
+      gap: 0.65rem;
       margin-bottom: 1rem;
     }
 
     .pill-btn {
-      background: var(--bg-surface);
-      color: var(--ink-main);
-      border: 1px solid var(--forest);
-      padding: 0.5rem 1rem;
+      background: #33241b;
+      color: #f2e8d5;
+      border: 1px solid rgba(200, 157, 76, 0.45);
+      padding: 0.52rem 1.05rem;
       font-size: 0.78rem;
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: transform 0.25s var(--spring-ease), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.25s ease;
     }
 
     .pill-btn:hover {
-      border-color: var(--brass);
-      background: var(--bg-surface-alt);
+      transform: translateY(-2px);
+      border-color: var(--brass-bright);
+      background: #422f23;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
     }
 
     .pill-btn.active {
-      background: var(--forest);
-      color: #f6f1e7;
-      border-color: var(--brass);
+      background: var(--brass);
+      color: #1d130d;
+      border-color: var(--brass-bright);
+      box-shadow: 0 6px 18px rgba(200, 157, 76, 0.35);
     }
 
     .live-banner {
       font-family: 'EB Garamond', serif;
-      font-size: 1.05rem;
+      font-size: 1.08rem;
       font-style: italic;
-      color: var(--crimson);
+      color: #ead3a3;
       margin-bottom: 1.35rem;
     }
 
@@ -413,28 +473,19 @@
     .cards-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.2rem;
+      gap: 1.25rem;
       margin-bottom: 3.25rem;
     }
 
     .record-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--line);
       border-left: 4px solid var(--brass);
-      padding: 1.35rem 1.45rem;
+      padding: 1.4rem 1.5rem;
       cursor: pointer;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-    }
-
-    .record-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--brass);
-      box-shadow: 0 10px 24px rgba(182, 145, 70, 0.18);
     }
 
     .record-card.selected {
-      border-color: var(--crimson);
-      box-shadow: 0 0 0 2px rgba(106, 31, 36, 0.22);
+      border-color: var(--mahogany);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.42), 0 0 0 2px rgba(158, 61, 51, 0.45);
     }
 
     .record-card.hidden {
@@ -446,56 +497,66 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.14em;
-      color: var(--crimson);
+      color: var(--mahogany);
       display: block;
       margin-bottom: 0.3rem;
     }
 
     .record-card h3 {
       font-family: 'Playfair Display', serif;
-      font-size: 1.14rem;
+      font-size: 1.15rem;
       margin-bottom: 0.4rem;
-      color: var(--ink-main);
+      color: var(--ink-dark);
     }
 
     .record-card p {
       font-size: 0.9rem;
-      color: var(--ink-sub);
+      color: var(--ink-brown-muted);
     }
 
     .record-meta {
       margin-top: 0.65rem;
       font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--brass);
+      font-weight: 700;
+      color: #9e6c1c;
     }
 
-    /* Cyber-Academics Flowchart Matrix */
+    body.dark-archive .record-meta {
+      color: var(--brass-bright);
+    }
+
+    /* Cyber-Academics Panel */
     .cyber-panel {
-      background: var(--bg-surface);
-      border: 1px solid var(--line);
-      padding: 1.6rem;
+      padding: 1.65rem;
       margin-bottom: 3.25rem;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+    }
+
+    .cyber-panel .pill-btn {
+      background: rgba(44, 30, 22, 0.85);
+    }
+
+    .cyber-panel .pill-btn.active {
+      background: var(--brass);
+      color: #1c120c;
     }
 
     .course-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
       gap: 0.85rem;
       margin-top: 1rem;
     }
 
     .course-tile {
-      background: var(--bg-surface-alt);
-      border: 1px solid var(--line);
+      background: rgba(154, 118, 72, 0.13);
+      border: 1px solid var(--panel-line);
       border-top: 3px solid var(--status-passed);
-      padding: 0.8rem 0.9rem;
-      transition: transform 0.18s ease;
+      padding: 0.82rem 0.95rem;
+      transition: transform 0.28s var(--spring-ease), box-shadow 0.28s var(--spring-ease), border-color 0.25s ease;
     }
 
     .course-tile.enrolled {
-      border-top-color: var(--brass);
+      border-top-color: var(--status-enrolled);
     }
 
     .course-tile.hidden {
@@ -503,27 +564,29 @@
     }
 
     .course-tile:hover {
-      transform: translateY(-2px);
+      transform: translateY(-4px) scale(1.02);
+      border-color: var(--brass);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.22);
     }
 
     .course-code {
       font-weight: 700;
       font-size: 0.88rem;
       letter-spacing: 0.04em;
-      color: var(--ink-main);
+      color: var(--ink-dark);
     }
 
     .course-units {
       float: right;
       font-size: 0.75rem;
       font-weight: 700;
-      color: var(--crimson);
+      color: var(--mahogany);
     }
 
     .course-name {
       display: block;
       font-size: 0.8rem;
-      color: var(--ink-sub);
+      color: var(--ink-brown-muted);
       margin-top: 0.2rem;
     }
 
@@ -536,37 +599,28 @@
       letter-spacing: 0.1em;
       padding: 0.15rem 0.45rem;
       border-radius: 2px;
-      background: rgba(30, 107, 59, 0.14);
+      background: rgba(37, 109, 66, 0.15);
       color: var(--status-passed);
     }
 
     .course-tile.enrolled .course-badge {
-      background: rgba(182, 145, 70, 0.22);
-      color: var(--brass);
+      background: rgba(122, 75, 30, 0.18);
+      color: var(--status-enrolled);
     }
 
     /* Documentation Gallery */
     .gallery-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 1.4rem;
+      grid-template-columns: repeat(auto-fit, minmax(295px, 1fr));
+      gap: 1.45rem;
       margin-bottom: 3rem;
     }
 
     .doc-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--line);
       overflow: hidden;
       display: flex;
       flex-direction: column;
       cursor: pointer;
-      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
-    }
-
-    .doc-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--brass);
-      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.12);
     }
 
     .doc-card.hidden {
@@ -574,10 +628,11 @@
     }
 
     .doc-thumb-wrap {
-      height: 250px;
-      background: #101713;
+      height: 255px;
+      background: #18100b;
       overflow: hidden;
       position: relative;
+      border-bottom: 1.5px solid var(--brass);
     }
 
     .doc-thumb-wrap img {
@@ -586,15 +641,15 @@
       object-fit: cover;
       object-position: center top;
       display: block;
-      transition: transform 0.3s ease;
+      transition: transform 0.42s var(--spring-ease);
     }
 
     .doc-card:hover .doc-thumb-wrap img {
-      transform: scale(1.03);
+      transform: scale(1.06);
     }
 
     .doc-body {
-      padding: 1.15rem 1.25rem;
+      padding: 1.2rem 1.3rem;
       flex: 1;
       display: flex;
       flex-direction: column;
@@ -606,21 +661,22 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.13em;
-      color: var(--crimson);
+      color: var(--mahogany);
       margin-bottom: 0.3rem;
       display: block;
     }
 
     .doc-body h3 {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.1rem;
+      font-family: 'Cinzel', 'Playfair Display', serif;
+      font-size: 1.12rem;
+      letter-spacing: 0.05em;
       margin-bottom: 0.4rem;
-      color: var(--ink-main);
+      color: var(--ink-dark);
     }
 
     .doc-body p {
       font-size: 0.86rem;
-      color: var(--ink-sub);
+      color: var(--ink-brown-muted);
       margin-bottom: 0.75rem;
     }
 
@@ -629,14 +685,19 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.09em;
-      color: var(--brass);
+      color: #9e6c1c;
+    }
+
+    body.dark-archive .doc-inspect-hint {
+      color: var(--brass-bright);
     }
 
     /* Lightbox Modal */
     .lightbox {
       position: fixed;
       inset: 0;
-      background: rgba(10, 15, 12, 0.85);
+      background: rgba(14, 9, 6, 0.88);
+      backdrop-filter: blur(4px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -649,8 +710,8 @@
     }
 
     .lightbox-box {
-      background: var(--bg-surface);
-      color: var(--ink-main);
+      background: var(--panel-parchment);
+      color: var(--ink-dark);
       border: 2px solid var(--brass);
       max-width: 780px;
       width: 100%;
@@ -658,20 +719,32 @@
       overflow-y: auto;
       padding: 1.5rem;
       position: relative;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      animation: modalPop 0.28s var(--spring-ease);
+    }
+
+    @keyframes modalPop {
+      from {
+        opacity: 0;
+        transform: scale(0.94) translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
     }
 
     .lightbox-close {
       position: sticky;
       top: 0;
       float: right;
-      background: var(--crimson);
-      color: #fff;
-      border: none;
+      background: var(--mahogany);
+      color: #fff8ed;
+      border: 1px solid var(--brass);
       padding: 0.35rem 0.75rem;
       font-weight: 700;
       cursor: pointer;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       letter-spacing: 0.06em;
     }
 
@@ -679,15 +752,15 @@
       width: 100%;
       max-height: 62vh;
       object-fit: contain;
-      background: #0d120f;
+      background: #150e0a;
       margin: 0.75rem 0 1rem;
       display: block;
     }
 
     /* Footer */
     footer {
-      background: var(--forest);
-      color: #dfd5c3;
+      background: #170f0b;
+      color: #dfd2be;
       border-top: 2px solid var(--brass);
       padding: 1.75rem 1.5rem;
       text-align: center;
@@ -695,7 +768,7 @@
     }
 
     footer a {
-      color: var(--brass);
+      color: var(--brass-bright);
       text-decoration: none;
     }
 
@@ -714,7 +787,8 @@
         margin: 0 auto;
       }
 
-      #cursor-glow {
+      #cursor-glow,
+      body::before {
         display: none;
       }
     }
@@ -744,7 +818,7 @@
             <li><a href="#gallery">Documentation Gallery</a></li>
           </ul>
         </nav>
-        <button type="button" id="theme-mode-btn" class="mode-toggle">Evening Study Mode</button>
+        <button type="button" id="theme-mode-btn" class="mode-toggle">Mahogany Study Mode</button>
       </div>
     </div>
   </header>
@@ -752,7 +826,7 @@
   <main id="top">
 
     <!-- Hero Profile -->
-    <section class="hero-dossier">
+    <section class="hero-dossier vintage-panel">
       <div class="portrait-box">
         <img src="Media%20(4).jpg" alt="Juosaiah Navida Profile Portrait" />
         <div class="portrait-caption">BSCS-CF &bull; Makati &amp; Pateros</div>
@@ -790,7 +864,7 @@
     <section id="achievements">
       <div class="sec-head">
         <h2>Achievements &amp; Distinctions</h2>
-        <span class="sec-note">Filter by discipline or click any card to inspect</span>
+        <span class="sec-note">Filter by discipline or click any panel to inspect</span>
       </div>
 
       <div class="pill-row" role="group" aria-label="Filter Achievements by Field">
@@ -804,62 +878,62 @@
 
       <div class="cards-grid" id="achievements-grid">
         <!-- Pateros Catholic School -->
-        <article class="record-card" data-field="pateros" data-detail="Completed Summer Clinic 2023 at Pateros Catholic School, building foundational athletic conditioning and discipline.">
+        <article class="record-card vintage-panel" data-field="pateros" data-detail="Completed Summer Clinic 2023 at Pateros Catholic School, building foundational athletic conditioning and discipline.">
           <span class="record-tag">Pateros Catholic School &bull; 2023</span>
           <h3>Completed Summer Clinic 2023</h3>
           <p>Completed structured summer athletic clinic training at Pateros Catholic School.</p>
-          <div class="record-meta">Click to highlight record &rarr;</div>
+          <div class="record-meta">Click to highlight panel &rarr;</div>
         </article>
 
-        <article class="record-card" data-field="pateros" data-detail="Awarded Gold Medalist at Summer Clinic 2023 (Pateros Catholic School) for top competitive performance.">
+        <article class="record-card vintage-panel" data-field="pateros" data-detail="Awarded Gold Medalist at Summer Clinic 2023 (Pateros Catholic School) for top competitive performance.">
           <span class="record-tag">Pateros Catholic School &bull; 2023</span>
           <h3>Gold Medalist — Summer Clinic 2023</h3>
           <p>Earned first-place Gold Medal distinction during the Pateros Catholic School Summer Clinic.</p>
-          <div class="record-meta">Click to highlight record &rarr;</div>
+          <div class="record-meta">Click to highlight panel &rarr;</div>
         </article>
 
-        <article class="record-card" data-field="pateros" data-detail="Earned Silver Medalist honors at the Pateros Catholic School Senior High School Intramurals 2024.">
+        <article class="record-card vintage-panel" data-field="pateros" data-detail="Earned Silver Medalist honors at the Pateros Catholic School Senior High School Intramurals 2024.">
           <span class="record-tag">Pateros Catholic School &bull; 2024</span>
           <h3>Silver Medalist — SHS Intramurals 2024</h3>
           <p>Captured second-place Silver Medal in Senior High School Intramurals competition.</p>
-          <div class="record-meta">Click to highlight record &rarr;</div>
+          <div class="record-meta">Click to highlight panel &rarr;</div>
         </article>
 
-        <article class="record-card" data-field="pateros" data-detail="Served as Club President of the Film Makers Club at Pateros Catholic School for School Year 2024–2025.">
+        <article class="record-card vintage-panel" data-field="pateros" data-detail="Served as Club President of the Film Makers Club at Pateros Catholic School for School Year 2024–2025.">
           <span class="record-tag">Pateros Catholic School &bull; SY 2024–2025</span>
           <h3>Club President — Film Makers Club</h3>
           <p>Led student filmmaking initiatives, production planning, and creative leadership for SY 2024–2025.</p>
-          <div class="record-meta">Click to highlight record &rarr;</div>
+          <div class="record-meta">Click to highlight panel &rarr;</div>
         </article>
 
         <!-- Uniformed Service Applications -->
-        <article class="record-card" data-field="uniformed" data-detail="Passed the Philippine Merchant Marine Academy (PMMA) Entrance Examination in 2025.">
+        <article class="record-card vintage-panel" data-field="uniformed" data-detail="Passed the Philippine Merchant Marine Academy (PMMA) Entrance Examination in 2025.">
           <span class="record-tag">Uniformed Service &bull; 2025</span>
           <h3>PMMA Entrance Exam Passer 2025</h3>
           <p>Successfully passed the entrance examination for the Philippine Merchant Marine Academy.</p>
-          <div class="record-meta">Click to highlight record &rarr;</div>
+          <div class="record-meta">Click to highlight panel &rarr;</div>
         </article>
 
-        <article class="record-card" data-field="uniformed" data-detail="Passed the Philippine National Police Academy (PNPA) Entrance Examination in 2025 and completed second-stage evaluations.">
+        <article class="record-card vintage-panel" data-field="uniformed" data-detail="Passed the Philippine National Police Academy (PNPA) Entrance Examination in 2025 and completed second-stage evaluations.">
           <span class="record-tag">Uniformed Service &bull; 2025</span>
           <h3>PNPA Entrance Exam Passer 2025</h3>
           <p>Passed the Philippine National Police Academy written entrance exam and advanced through academy evaluations.</p>
-          <div class="record-meta">Click to highlight record &rarr;</div>
+          <div class="record-meta">Click to highlight panel &rarr;</div>
         </article>
 
         <!-- Endurance Sport -->
-        <article class="record-card" data-field="endurance" data-detail="Finished the 21km Kabayanihan 2026 Marathon (Bib #22724, 21.97 km logged in 3h 14m at 8:51/km pace).">
+        <article class="record-card vintage-panel" data-field="endurance" data-detail="Finished the 21km Kabayanihan 2026 Marathon (Bib #22724, 21.97 km logged in 3h 14m at 8:51/km pace).">
           <span class="record-tag">Endurance Sport &bull; 2026</span>
           <h3>21km Kabayanihan 2026 Marathon Finisher</h3>
           <p>Completed the 21 km distance (21.97 km recorded, Bib #22724, 3h 14m, 8:51/km average pace).</p>
-          <div class="record-meta">Click to highlight record &rarr;</div>
+          <div class="record-meta">Click to highlight panel &rarr;</div>
         </article>
 
-        <article class="record-card" data-field="endurance" data-detail="Completed the 5km Yakult 2026 Run (Bib #50991, 5.10 km in 28m 25s at 5:34/km pace and 166 spm cadence).">
+        <article class="record-card vintage-panel" data-field="endurance" data-detail="Completed the 5km Yakult 2026 Run (Bib #50991, 5.10 km in 28m 25s at 5:34/km pace and 166 spm cadence).">
           <span class="record-tag">Endurance Sport &bull; 2026</span>
           <h3>5km Yakult 2026 Run Finisher</h3>
           <p>Completed the 5 km event (5.10 km recorded, Bib #50991, 28m 25s, 5:34/km pace, 166 spm).</p>
-          <div class="record-meta">Click to highlight record &rarr;</div>
+          <div class="record-meta">Click to highlight panel &rarr;</div>
         </article>
       </div>
     </section>
@@ -868,12 +942,12 @@
     <section id="cyber-academics">
       <div class="sec-head">
         <h2>Cyber-Academics &amp; BSCS-CF Progress</h2>
-        <span class="sec-note">Interactive curriculum tracker from flowchart</span>
+        <span class="sec-note">Interactive curriculum matrix from flowchart</span>
       </div>
 
-      <div class="cyber-panel">
-        <p style="font-size: 0.92rem; color: var(--ink-sub); margin-bottom: 0.85rem;">
-          Program: <strong>BS Computer Science — Specialization in Cybersecurity &amp; Forensics (BSCS-CF)</strong> &bull; Current Standing: <strong>Year 2, Term 2</strong> (including <code>WEBPROG</code>, <code>DATAMA2</code>, <code>PEMBEDS</code>, <code>PHYSIC1</code>, <code>INFOSEC</code>, and <code>PEDUTRI</code>).
+      <div class="cyber-panel vintage-panel">
+        <p style="font-size: 0.92rem; color: var(--ink-brown-muted); margin-bottom: 0.85rem;">
+          Program: <strong style="color: var(--ink-dark);">BS Computer Science — Specialization in Cybersecurity &amp; Forensics (BSCS-CF)</strong> &bull; Current Standing: <strong style="color: var(--ink-dark);">Year 2, Term 2</strong> (including <code>WEBPROG</code>, <code>DATAMA2</code>, <code>PEMBEDS</code>, <code>PHYSIC1</code>, <code>INFOSEC</code>, and <code>PEDUTRI</code>).
         </p>
 
         <div class="pill-row" role="group" aria-label="Filter Courses">
@@ -995,62 +1069,62 @@
     <section id="gallery">
       <div class="sec-head">
         <h2>Documentation Gallery</h2>
-        <span class="sec-note">Click any documentation frame to open full view</span>
+        <span class="sec-note">Click any panel to inspect full documentation</span>
       </div>
 
       <div class="pill-row" role="group" aria-label="Filter Documentation">
         <button type="button" class="pill-btn active" data-doc-filter="all">All Documentation (3)</button>
-        <button type="button" class="pill-btn" data-doc-filter="race">Race &amp; Endurance Logs</button>
-        <button type="button" class="pill-btn" data-doc-filter="heritage">Heritage &amp; Field</button>
+        <button type="button" class="pill-btn" data-doc-filter="race">Endurance Runs</button>
+        <button type="button" class="pill-btn" data-doc-filter="park">Rizal Park</button>
       </div>
 
       <div class="gallery-grid" id="gallery-grid">
-        <article class="doc-card" data-doc-cat="race"
-          data-img="Screenshot%202026-12-04%20143352.jpg"
-          data-title="PMC Kabayanihan Run 2026 — 21.97 km Finisher Log"
+        <article class="doc-card vintage-panel" data-doc-cat="race"
+          data-img="Screenshot%202026-12-04%20143352.png"
+          data-title="KABAYANIHAN"
           data-caption="Philippine Marine Corps Kabayanihan Run 2026 ('1 OF 7,271 BUILT TO ENDURE') • Bib #22724 • Distance: 21.97 km • Pace: 8:51 /km • Time: 3h 14m.">
           <div class="doc-thumb-wrap">
-            <img src="Screenshot%202026-12-04%20143352.jpg" alt="PMC Kabayanihan Run 2026 21km documentation" />
+            <img src="Screenshot%202026-12-04%20143352.png" alt="KABAYANIHAN run documentation" />
           </div>
           <div class="doc-body">
             <div>
               <span class="doc-tag">Endurance Documentation &bull; 21 km</span>
-              <h3>PMC Kabayanihan Run 2026</h3>
+              <h3>KABAYANIHAN</h3>
               <p>Bib #22724 &bull; 21.97 km &bull; 8:51/km pace &bull; 3h 14m finish time.</p>
             </div>
             <span class="doc-inspect-hint">Inspect Full Frame &rarr;</span>
           </div>
         </article>
 
-        <article class="doc-card" data-doc-cat="race"
-          data-img="Screenshot%202026-12-04%20143433.jpg"
-          data-title="Yakult 2026 Run — 5.10 km Finisher &amp; Medal"
-          data-caption="Bib #50991 finisher medal record • Distance: 5.10 km • Pace: 5:34 /km • Time: 28m 25s • Cadence: 166 spm.">
+        <article class="doc-card vintage-panel" data-doc-cat="race"
+          data-img="Screenshot%202026-12-04%20143433.png"
+          data-title="YAKULTH RUN"
+          data-caption="Yakult 2026 Run finisher documentation • Bib #50991 • Distance: 5.10 km • Pace: 5:34 /km • Time: 28m 25s • Cadence: 166 spm.">
           <div class="doc-thumb-wrap">
-            <img src="Screenshot%202026-12-04%20143433.jpg" alt="Yakult 2026 Run 5km documentation" />
+            <img src="Screenshot%202026-12-04%20143433.png" alt="YAKULTH RUN documentation" />
           </div>
           <div class="doc-body">
             <div>
               <span class="doc-tag">Endurance Documentation &bull; 5 km</span>
-              <h3>Yakult 2026 Run Finisher</h3>
+              <h3>YAKULTH RUN</h3>
               <p>Bib #50991 &bull; 5.10 km &bull; 5:34/km pace &bull; 28m 25s &bull; 166 spm.</p>
             </div>
             <span class="doc-inspect-hint">Inspect Full Frame &rarr;</span>
           </div>
         </article>
 
-        <article class="doc-card" data-doc-cat="heritage"
-          data-img="Screenshot%202026-12-04%20143531.jpg"
-          data-title="Rizal Monument Field Documentation"
-          data-caption="Field documentation at the Rizal Monument reflecting historical study, service discipline, and national heritage.">
+        <article class="doc-card vintage-panel" data-doc-cat="park"
+          data-img="Screenshot%202026-12-04%20143531.png"
+          data-title="PHOTO AT RIZAL PARK"
+          data-caption="Documentation photo at Rizal Park reflecting national heritage, civic history, and service discipline.">
           <div class="doc-thumb-wrap">
-            <img src="Screenshot%202026-12-04%20143531.jpg" alt="Rizal Monument documentation photo" />
+            <img src="Screenshot%202026-12-04%20143531.png" alt="PHOTO AT RIZAL PARK documentation" />
           </div>
           <div class="doc-body">
             <div>
               <span class="doc-tag">Heritage &amp; Field Record</span>
-              <h3>Rizal Monument Documentation</h3>
-              <p>On-site documentation reflecting civic history, discipline, and national heritage.</p>
+              <h3>PHOTO AT RIZAL PARK</h3>
+              <p>On-site documentation at Rizal Park reflecting heritage and discipline.</p>
             </div>
             <span class="doc-inspect-hint">Inspect Full Frame &rarr;</span>
           </div>
@@ -1060,18 +1134,18 @@
 
   </main>
 
-  <!-- Lightbox Modal for Gallery Inspection -->
+  <!-- Lightbox Modal -->
   <div id="lightbox-modal" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
     <div class="lightbox-box">
       <button type="button" id="lightbox-close" class="lightbox-close">Close [ESC]</button>
-      <h3 id="lightbox-title" style="font-family: 'Playfair Display', serif; font-size: 1.3rem;"></h3>
+      <h3 id="lightbox-title" style="font-family: 'Cinzel', 'Playfair Display', serif; font-size: 1.3rem; letter-spacing: 0.05em;"></h3>
       <img id="lightbox-img" src="" alt="" />
-      <p id="lightbox-caption" style="font-family: 'EB Garamond', serif; font-size: 1.1rem; color: var(--ink-sub);"></p>
+      <p id="lightbox-caption" style="font-family: 'EB Garamond', serif; font-size: 1.12rem; color: var(--ink-brown-muted);"></p>
     </div>
   </div>
 
   <footer>
-    <p>Juosaiah Navida &bull; Revision 1 Portfolio &bull; <a href="https://github.com/JuosaiahNav" target="_blank" rel="noopener">github.com/JuosaiahNav</a></p>
+    <p>Juosaiah Navida &bull; Vintage Varsity &amp; Cyber Dossier &bull; <a href="https://github.com/JuosaiahNav" target="_blank" rel="noopener">github.com/JuosaiahNav</a></p>
   </footer>
 
   <script>
@@ -1081,7 +1155,7 @@
       const progressBar = document.getElementById("scroll-progress");
       const modeBtn = document.getElementById("theme-mode-btn");
 
-      // 1. Dynamic Cursor Aura + Scroll Progress
+      // 1. Dynamic Cursor Glow + Scroll Progress
       document.addEventListener("mousemove", function (e) {
         root.style.setProperty("--cursor-x", e.clientX + "px");
         root.style.setProperty("--cursor-y", e.clientY + "px");
@@ -1091,12 +1165,12 @@
         }
       });
 
-      document.querySelectorAll("a, button, .record-card, .doc-card, .course-tile").forEach(function (el) {
+      document.querySelectorAll("a, button, .vintage-panel, .course-tile, .stat-cell").forEach(function (el) {
         el.addEventListener("mouseenter", function () {
-          document.body.classList.add("cursor-hover");
+          document.body.classList.add("cursor-pop");
         });
         el.addEventListener("mouseleave", function () {
-          document.body.classList.remove("cursor-hover");
+          document.body.classList.remove("cursor-pop");
         });
       });
 
@@ -1109,16 +1183,16 @@
         }
       });
 
-      // 2. Parchment vs. Evening Study Mode Toggle
+      // 2. Warm Brown Parchment vs. Mahogany Study Mode Toggle
       if (modeBtn) {
         modeBtn.addEventListener("click", function () {
-          document.body.classList.toggle("evening-hall");
-          const isEvening = document.body.classList.contains("evening-hall");
-          modeBtn.textContent = isEvening ? "Daylight Parchment" : "Evening Study Mode";
+          document.body.classList.toggle("dark-archive");
+          const isDark = document.body.classList.contains("dark-archive");
+          modeBtn.textContent = isDark ? "Warm Parchment Mode" : "Mahogany Study Mode";
         });
       }
 
-      // 3. Achievement Filter + Card Click Inspection
+      // 3. Achievement Filter + Panel Click Highlight
       const achBtns = document.querySelectorAll("[data-ach-filter]");
       const achCards = document.querySelectorAll(".record-card");
       const achStatus = document.getElementById("ach-status");
