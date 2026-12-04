@@ -57,6 +57,15 @@
 
     <h2>Picture Gallery</h2>
     <img src="PMMA 2X2.png" alt="Juosaiah Navida ID Picture" width="250" height="250">
+
+    <!-- Interactive HTML DOM Section -->
+    <div id="dom-controls" style="margin-top: 20px; padding: 14px; border: 1px solid #ccc; border-radius: 6px; background-color: #f9f9f9;">
+      <h2 style="margin-top: 0;">Interactive Profile DOM Controls</h2>
+      <p id="dom-message">Click a button to dynamically update this message and highlight your focus.</p>
+      <button type="button" id="btn-highlight">Highlight Focus</button>
+      <button type="button" id="btn-toggle-theme">Toggle Card Contrast</button>
+      <button type="button" id="btn-reset">Reset</button>
+    </div>
   </div>  
 
   <div class="facts">
@@ -74,6 +83,46 @@
   </div>
   
 </div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const boxEl = document.getElementById("dom-controls");
+    const msgEl = document.getElementById("dom-message");
+    const highlightBtn = document.getElementById("btn-highlight");
+    const themeBtn = document.getElementById("btn-toggle-theme");
+    const resetBtn = document.getElementById("btn-reset");
+
+    if (!boxEl || !msgEl || !highlightBtn || !themeBtn || !resetBtn) return;
+
+    highlightBtn.addEventListener("click", function () {
+      msgEl.textContent = "Focus Highlighted: BSCS Cybersecurity & Forensics with Cloud Computing & Virtualization.";
+      msgEl.style.fontWeight = "bold";
+      msgEl.style.color = "#0b5394";
+    });
+
+    themeBtn.addEventListener("click", function () {
+      const isDark = boxEl.dataset.contrast === "dark";
+      if (isDark) {
+        boxEl.style.backgroundColor = "#f9f9f9";
+        boxEl.style.color = "#000000";
+        boxEl.dataset.contrast = "light";
+      } else {
+        boxEl.style.backgroundColor = "#1e242b";
+        boxEl.style.color = "#ffffff";
+        boxEl.dataset.contrast = "dark";
+      }
+    });
+
+    resetBtn.addEventListener("click", function () {
+      msgEl.textContent = "Click a button to dynamically update this message and highlight your focus.";
+      msgEl.style.fontWeight = "normal";
+      msgEl.style.color = "";
+      boxEl.style.backgroundColor = "#f9f9f9";
+      boxEl.style.color = "#000000";
+      boxEl.dataset.contrast = "light";
+    });
+  });
+</script>
 
 </body>
 </html>
