@@ -135,7 +135,7 @@
       );
     }
 
-    /* Minimal Centered Sticky Header */
+    /* Sticky Header with JN Home Button */
     header {
       background-color: rgba(28, 19, 14, 0.94);
       backdrop-filter: blur(8px);
@@ -150,25 +150,56 @@
     .nav-inner {
       max-width: 1140px;
       margin: 0 auto;
-      padding: 0.9rem 1.5rem;
+      padding: 0.85rem 1.5rem;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
+      justify-content: space-between;
+      gap: 1.2rem;
+    }
+
+    .jn-home-btn {
+      display: inline-flex;
+      align-items: center;
       justify-content: center;
-      gap: 1.4rem;
+      width: 42px;
+      height: 42px;
+      border: 1.5px solid var(--brass);
+      border-radius: 5px;
+      background: rgba(200, 157, 76, 0.08);
+      color: var(--brass-bright);
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      transition: transform 0.25s var(--spring-ease), background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .jn-home-btn:hover {
+      background: var(--brass);
+      color: #1c120b;
+      transform: translateY(-2px);
+    }
+
+    .nav-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.25rem;
     }
 
     nav ul {
       list-style: none;
       display: flex;
       flex-wrap: wrap;
-      gap: 1.35rem;
+      gap: 1.25rem;
     }
 
     nav a {
       color: #efe5d3;
       text-decoration: none;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.09em;
@@ -240,7 +271,7 @@
         inset 0 1px 0 rgba(255, 252, 245, 0.7);
     }
 
-    /* Clean Hero Card (No 4-box stat strip) */
+    /* Hero Card */
     .hero-dossier {
       border-top: 4px solid var(--brass);
       padding: 2.25rem;
@@ -249,7 +280,7 @@
       gap: 2.25rem;
       align-items: center;
       position: relative;
-      margin-bottom: 2.25rem;
+      margin-bottom: 3.1rem;
     }
 
     .hero-dossier::after {
@@ -279,15 +310,6 @@
       display: block;
     }
 
-    .portrait-caption {
-      text-align: center;
-      font-family: 'EB Garamond', serif;
-      font-style: italic;
-      font-size: 0.9rem;
-      color: var(--ink-brown-muted);
-      margin-top: 0.45rem;
-    }
-
     .hero-text h1 {
       font-family: 'Playfair Display', serif;
       font-size: clamp(2rem, 3.6vw, 2.75rem);
@@ -301,43 +323,9 @@
       font-size: 1.24rem;
       color: var(--ink-brown-muted);
       max-width: 66ch;
-      margin-bottom: 1.35rem;
     }
 
-    /* Popup Choices Launcher Bar */
-    .popup-launcher {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.7rem;
-      padding-top: 1.1rem;
-      border-top: 1px solid var(--panel-line);
-    }
-
-    .popup-choice-btn {
-      background: #2b1e16;
-      color: #f4ece0;
-      border: 1.5px solid var(--brass);
-      padding: 0.62rem 1.1rem;
-      font-family: 'Inter', sans-serif;
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      transition: transform 0.28s var(--spring-ease), background-color 0.2s ease, color 0.2s ease, box-shadow 0.28s ease;
-    }
-
-    .popup-choice-btn:hover {
-      background: var(--brass);
-      color: #1c120b;
-      transform: translateY(-3px) scale(1.02);
-      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.28);
-    }
-
-    /* Clean Section Headers (No redundant right-side helper text) */
+    /* Section Headers */
     .sec-head {
       border-bottom: 1.5px solid var(--brass);
       padding-bottom: 0.55rem;
@@ -522,47 +510,47 @@
       color: var(--status-enrolled);
     }
 
-    /* Documentation Gallery */
-    .gallery-grid {
+    /* Style Lookbook & Documentation Gallery Grids */
+    .photo-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(295px, 1fr));
       gap: 1.45rem;
-      margin-bottom: 3rem;
+      margin-bottom: 3.25rem;
     }
 
-    .doc-card {
+    .photo-card {
       overflow: hidden;
       display: flex;
       flex-direction: column;
       cursor: pointer;
     }
 
-    .doc-card.hidden {
+    .photo-card.hidden {
       display: none;
     }
 
-    .doc-thumb-wrap {
-      height: 255px;
+    .photo-thumb-wrap {
+      height: 280px;
       background: #18100b;
       overflow: hidden;
       position: relative;
       border-bottom: 1.5px solid var(--brass);
     }
 
-    .doc-thumb-wrap img {
+    .photo-thumb-wrap img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center top;
+      object-position: center 20%;
       display: block;
       transition: transform 0.42s var(--spring-ease);
     }
 
-    .doc-card:hover .doc-thumb-wrap img {
+    .photo-card:hover .photo-thumb-wrap img {
       transform: scale(1.06);
     }
 
-    .doc-body {
+    .photo-body {
       padding: 1.2rem 1.3rem;
       flex: 1;
       display: flex;
@@ -570,7 +558,7 @@
       justify-content: space-between;
     }
 
-    .doc-tag {
+    .photo-tag {
       font-size: 0.68rem;
       font-weight: 700;
       text-transform: uppercase;
@@ -580,21 +568,21 @@
       display: block;
     }
 
-    .doc-body h3 {
+    .photo-body h3 {
       font-family: 'Cinzel', 'Playfair Display', serif;
-      font-size: 1.12rem;
+      font-size: 1.1rem;
       letter-spacing: 0.05em;
       margin-bottom: 0.4rem;
       color: var(--ink-dark);
     }
 
-    .doc-body p {
+    .photo-body p {
       font-size: 0.86rem;
       color: var(--ink-brown-muted);
       margin-bottom: 0.75rem;
     }
 
-    .doc-inspect-hint {
+    .photo-inspect-hint {
       font-size: 0.75rem;
       font-weight: 700;
       text-transform: uppercase;
@@ -602,11 +590,11 @@
       color: #9e6c1c;
     }
 
-    body.dark-archive .doc-inspect-hint {
+    body.dark-archive .photo-inspect-hint {
       color: var(--brass-bright);
     }
 
-    /* Section & Lightbox Popups */
+    /* Single-Photo Lightbox Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -627,11 +615,11 @@
       background: var(--panel-parchment);
       color: var(--ink-dark);
       border: 2px solid var(--brass);
-      max-width: 920px;
+      max-width: 780px;
       width: 100%;
       max-height: 88vh;
       overflow-y: auto;
-      padding: 1.75rem;
+      padding: 1.65rem;
       position: relative;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
       animation: modalPop 0.3s var(--spring-ease);
@@ -655,12 +643,13 @@
       gap: 1rem;
       border-bottom: 1.5px solid var(--brass);
       padding-bottom: 0.75rem;
-      margin-bottom: 1.25rem;
+      margin-bottom: 1rem;
     }
 
     .modal-header h3 {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.45rem;
+      font-family: 'Cinzel', 'Playfair Display', serif;
+      font-size: 1.25rem;
+      letter-spacing: 0.05em;
       color: var(--ink-dark);
     }
 
@@ -673,41 +662,11 @@
       cursor: pointer;
       font-size: 0.8rem;
       letter-spacing: 0.06em;
-      transition: transform 0.2s ease;
-    }
-
-    .modal-close-btn:hover {
-      transform: scale(1.04);
-    }
-
-    .modal-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 1.25rem;
-    }
-
-    .modal-tab-btn {
-      background: rgba(44, 30, 22, 0.12);
-      color: var(--ink-dark);
-      border: 1px solid var(--panel-line);
-      padding: 0.45rem 0.9rem;
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      cursor: pointer;
-    }
-
-    .modal-tab-btn.active {
-      background: var(--brass);
-      color: #1b110b;
-      border-color: var(--brass-bright);
     }
 
     .modal-body-content img.lightbox-full {
       width: 100%;
-      max-height: 60vh;
+      max-height: 62vh;
       object-fit: contain;
       background: #150e0a;
       margin-bottom: 0.9rem;
@@ -743,10 +702,6 @@
         margin: 0 auto;
       }
 
-      .popup-launcher {
-        justify-content: center;
-      }
-
       #cursor-glow,
       body::before {
         display: none;
@@ -754,7 +709,7 @@
     }
   </style>
 </head>
-<body>
+<body id="top">
 
   <div id="scroll-progress"></div>
   <div id="cursor-glow" aria-hidden="true"></div>
@@ -762,24 +717,28 @@
 
   <header>
     <div class="nav-inner">
-      <nav aria-label="Primary Sections">
-        <ul>
-          <li><a href="#achievements">Achievements</a></li>
-          <li><a href="#cyber-academics">Cyber-Academics</a></li>
-          <li><a href="#gallery">Documentation Gallery</a></li>
-        </ul>
-      </nav>
-      <button type="button" id="theme-mode-btn" class="mode-toggle">Mahogany Study Mode</button>
+      <a href="#top" class="jn-home-btn" title="Back to Top" aria-label="Home — Back to Top">JN</a>
+
+      <div class="nav-right">
+        <nav aria-label="Primary Sections">
+          <ul>
+            <li><a href="#achievements">Achievements</a></li>
+            <li><a href="#cyber-academics">Cyber-Academics</a></li>
+            <li><a href="#my-style">My Style</a></li>
+            <li><a href="#gallery">Documentation Gallery</a></li>
+          </ul>
+        </nav>
+        <button type="button" id="theme-mode-btn" class="mode-toggle">Mahogany Study Mode</button>
+      </div>
     </div>
   </header>
 
-  <main id="top">
+  <main>
 
-    <!-- Clean Hero Profile with Popup Section Choices -->
+    <!-- Hero Profile -->
     <section class="hero-dossier vintage-panel">
       <div class="portrait-box">
         <img src="new_pfp.jpg" alt="Juosaiah Navida Profile Portrait" />
-        <div class="portrait-caption">BSCS-CF &bull; Makati &amp; Pateros</div>
       </div>
 
       <div class="hero-text">
@@ -787,19 +746,6 @@
         <p class="hero-quote">
           Disciplined student-athlete and Computer Science scholar specializing in Cybersecurity &amp; Forensics with a Cloud Computing &amp; Virtualization track—shaped by endurance running, varsity competition, and uniformed service preparation.
         </p>
-
-        <!-- Interactive Popup Choices -->
-        <div class="popup-launcher" role="group" aria-label="Open Section Popups">
-          <button type="button" class="popup-choice-btn" data-open-section="achievements">
-            &#9733; Popup: Achievements &amp; Distinctions
-          </button>
-          <button type="button" class="popup-choice-btn" data-open-section="cyber">
-            &#9881; Popup: Cyber-Academics &amp; BSCS-CF
-          </button>
-          <button type="button" class="popup-choice-btn" data-open-section="gallery">
-            &#9635; Popup: Documentation Gallery
-          </button>
-        </div>
       </div>
     </section>
 
@@ -869,7 +815,7 @@
       </div>
     </section>
 
-    <!-- Cyber-Academics Flowchart Section -->
+    <!-- Cyber-Academics Flowchart Section (Excludes PEDUTRI & UNDSELF) -->
     <section id="cyber-academics">
       <div class="sec-head">
         <h2>Cyber-Academics &amp; BSCS-CF Progress</h2>
@@ -877,22 +823,16 @@
 
       <div class="cyber-panel vintage-panel">
         <p style="font-size: 0.92rem; color: var(--ink-brown-muted); margin-bottom: 0.85rem;">
-          Program: <strong style="color: var(--ink-dark);">BS Computer Science — Specialization in Cybersecurity &amp; Forensics (BSCS-CF)</strong> &bull; Current Standing: <strong style="color: var(--ink-dark);">Year 2, Term 2</strong> (including <code>WEBPROG</code>, <code>DATAMA2</code>, <code>PEMBEDS</code>, <code>PHYSIC1</code>, <code>INFOSEC</code>, and <code>PEDUTRI</code>).
+          Program: <strong style="color: var(--ink-dark);">BS Computer Science — Specialization in Cybersecurity &amp; Forensics (BSCS-CF)</strong> &bull; Computing &amp; Core CS Subjects.
         </p>
 
         <div class="pill-row" role="group" aria-label="Filter Courses">
-          <button type="button" class="pill-btn active" data-course-filter="all">All Tracked Courses</button>
+          <button type="button" class="pill-btn active" data-course-filter="all">All CS Subjects</button>
           <button type="button" class="pill-btn" data-course-filter="passed">Completed / Passed</button>
           <button type="button" class="pill-btn" data-course-filter="enrolled">Current Term (Y2 T2)</button>
         </div>
 
         <div class="course-grid" id="course-grid">
-          <div class="course-tile passed" data-status="passed">
-            <span class="course-units">4.0u</span>
-            <div class="course-code">UNDSELF</div>
-            <span class="course-name">Understanding the Self (Y1 T1)</span>
-            <span class="course-badge">Passed</span>
-          </div>
           <div class="course-tile passed" data-status="passed">
             <span class="course-units">2.5u</span>
             <div class="course-code">INTCOMC</div>
@@ -954,6 +894,7 @@
             <span class="course-badge">Passed</span>
           </div>
 
+          <!-- Year 2 Term 2 CS/Cyber Subjects -->
           <div class="course-tile enrolled" data-status="enrolled">
             <span class="course-units">Y2 T2</span>
             <div class="course-code">WEBPROG</div>
@@ -984,13 +925,124 @@
             <span class="course-name">Information Security (Prereq: DNETCOM)</span>
             <span class="course-badge">Enrolled</span>
           </div>
-          <div class="course-tile enrolled" data-status="enrolled">
-            <span class="course-units">Y2 T2</span>
-            <div class="course-code">PEDUTRI</div>
-            <span class="course-name">Physical Education 3 (Prereq: PEDUTWO)</span>
-            <span class="course-badge">Enrolled</span>
-          </div>
         </div>
+      </div>
+    </section>
+
+    <!-- My Style Section (Formal Wear, Ivy League, Corporate, Amekaji & Surplus) -->
+    <section id="my-style">
+      <div class="sec-head">
+        <h2>My Style</h2>
+      </div>
+
+      <div class="pill-row" role="group" aria-label="Filter Style Looks">
+        <button type="button" class="pill-btn active" data-style-filter="all">All Looks (6)</button>
+        <button type="button" class="pill-btn" data-style-filter="ivy-corporate">Formal, Ivy League &amp; Corporate</button>
+        <button type="button" class="pill-btn" data-style-filter="amekaji-surplus">Amekaji &amp; Surplus</button>
+      </div>
+
+      <div class="photo-grid" id="style-grid">
+        <article class="photo-card vintage-panel inspectable-photo" data-style-cat="ivy-corporate"
+          data-img="webimage1.jpg"
+          data-title="Navy Polo &amp; Pleated Khaki Trousers"
+          data-caption="Ivy League &amp; smart-casual staple: structured navy polo shirt tucked into relaxed pleated khaki chinos with a leather belt and classic trainers.">
+          <div class="photo-thumb-wrap">
+            <img src="webimage1.jpg" alt="Navy polo with pleated khaki trousers" />
+          </div>
+          <div class="photo-body">
+            <div>
+              <span class="photo-tag">Ivy League &amp; Smart Casual</span>
+              <h3>Navy Polo &amp; Pleated Khakis</h3>
+              <p>Clean collared navy knit paired with tailored pleated trousers and classic footwear.</p>
+            </div>
+            <span class="photo-inspect-hint">Inspect Look &rarr;</span>
+          </div>
+        </article>
+
+        <article class="photo-card vintage-panel inspectable-photo" data-style-cat="ivy-corporate"
+          data-img="webimage2.jpg"
+          data-title="Corporate Crisp Button-Down &amp; Tailored Slacks"
+          data-caption="Corporate &amp; formal-leaning everyday silhouette: light striped short-sleeve dress shirt tucked into sharp dark trousers with a leather dress belt.">
+          <div class="photo-thumb-wrap">
+            <img src="webimage2.jpg" alt="Striped button-down shirt with dark tailored trousers" />
+          </div>
+          <div class="photo-body">
+            <div>
+              <span class="photo-tag">Corporate &amp; Tailored</span>
+              <h3>Striped Dress Shirt &amp; Slacks</h3>
+              <p>Structured button-down shirt and tailored dark trousers for a sharp corporate look.</p>
+            </div>
+            <span class="photo-inspect-hint">Inspect Look &rarr;</span>
+          </div>
+        </article>
+
+        <article class="photo-card vintage-panel inspectable-photo" data-style-cat="ivy-corporate"
+          data-img="webimage3.jpg"
+          data-title="Burgundy Polo, Tan Chinos &amp; Tassel Loafers"
+          data-caption="Classic collegiate &amp; formal-smart pairing: deep burgundy polo with warm tan trousers and dark leather tassel loafers.">
+          <div class="photo-thumb-wrap">
+            <img src="webimage3.jpg" alt="Burgundy polo with tan trousers and tassel loafers" />
+          </div>
+          <div class="photo-body">
+            <div>
+              <span class="photo-tag">Ivy League &amp; Loafer Styling</span>
+              <h3>Burgundy Polo &amp; Loafers</h3>
+              <p>Rich burgundy top balanced with warm sand trousers and leather tassel loafers.</p>
+            </div>
+            <span class="photo-inspect-hint">Inspect Look &rarr;</span>
+          </div>
+        </article>
+
+        <article class="photo-card vintage-panel inspectable-photo" data-style-cat="amekaji-surplus"
+          data-img="webimage4.jpg"
+          data-title="Varsity Track Zip &amp; Relaxed Work Trousers"
+          data-caption="Heritage athletic &amp; utility mix: colorblock varsity zip layer paired with relaxed dark trousers in an outdoor setting.">
+          <div class="photo-thumb-wrap">
+            <img src="webimage4.jpg" alt="Colorblock zip layer with relaxed dark trousers" />
+          </div>
+          <div class="photo-body">
+            <div>
+              <span class="photo-tag">Varsity &amp; Utility</span>
+              <h3>Athletic Zip &amp; Wide Trousers</h3>
+              <p>Sport-heritage zip layer combined with easy, relaxed-fit trousers.</p>
+            </div>
+            <span class="photo-inspect-hint">Inspect Look &rarr;</span>
+          </div>
+        </article>
+
+        <article class="photo-card vintage-panel inspectable-photo" data-style-cat="amekaji-surplus"
+          data-img="webimage5.jpg"
+          data-title="Lakeside Camp Shirt &amp; Utility Shorts"
+          data-caption="Relaxed Americana / amekaji warm-weather rotation: breezy camp-collar shirt paired with dark athletic/utility shorts.">
+          <div class="photo-thumb-wrap">
+            <img src="webimage5.jpg" alt="Camp collar shirt with dark shorts by the water" />
+          </div>
+          <div class="photo-body">
+            <div>
+              <span class="photo-tag">Amekaji &bull; Warm Weather</span>
+              <h3>Camp Collar &amp; Field Shorts</h3>
+              <p>Easygoing camp-collar shirt styled for laid-back outdoor days.</p>
+            </div>
+            <span class="photo-inspect-hint">Inspect Look &rarr;</span>
+          </div>
+        </article>
+
+        <article class="photo-card vintage-panel inspectable-photo" data-style-cat="amekaji-surplus"
+          data-img="webimage6.jpg"
+          data-title="Printed Camp Shirt, Denim &amp; Surplus Field Bag"
+          data-caption="Amekaji &amp; surplus wear blend: patterned camp shirt, vintage cap, straight-leg denim, and an olive utility/surplus carryall bag.">
+          <div class="photo-thumb-wrap">
+            <img src="webimage6.jpg" alt="Patterned camp shirt with denim and surplus bag" />
+          </div>
+          <div class="photo-body">
+            <div>
+              <span class="photo-tag">Amekaji &amp; Surplus Wear</span>
+              <h3>Camp Shirt, Denim &amp; Surplus Bag</h3>
+              <p>Classic denim and cap paired with a rugged olive utility/surplus bag.</p>
+            </div>
+            <span class="photo-inspect-hint">Inspect Look &rarr;</span>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -1006,55 +1058,55 @@
         <button type="button" class="pill-btn" data-doc-filter="park">Rizal Park</button>
       </div>
 
-      <div class="gallery-grid" id="gallery-grid">
-        <article class="doc-card vintage-panel" data-doc-cat="race"
+      <div class="photo-grid" id="gallery-grid">
+        <article class="photo-card vintage-panel inspectable-photo" data-doc-cat="race"
           data-img="Screenshot%202026-12-04%20143352.png"
           data-title="KABAYANIHAN"
           data-caption="Philippine Marine Corps Kabayanihan Run 2026 ('1 OF 7,271 BUILT TO ENDURE') • Bib #22724 • Distance: 21.97 km • Pace: 8:51 /km • Time: 3h 14m.">
-          <div class="doc-thumb-wrap">
+          <div class="photo-thumb-wrap">
             <img src="Screenshot%202026-12-04%20143352.png" alt="KABAYANIHAN run documentation" />
           </div>
-          <div class="doc-body">
+          <div class="photo-body">
             <div>
-              <span class="doc-tag">Endurance Documentation &bull; 21 km</span>
+              <span class="photo-tag">Endurance Documentation &bull; 21 km</span>
               <h3>KABAYANIHAN</h3>
               <p>Bib #22724 &bull; 21.97 km &bull; 8:51/km pace &bull; 3h 14m finish time.</p>
             </div>
-            <span class="doc-inspect-hint">Inspect Full Frame &rarr;</span>
+            <span class="photo-inspect-hint">Inspect Full Frame &rarr;</span>
           </div>
         </article>
 
-        <article class="doc-card vintage-panel" data-doc-cat="race"
+        <article class="photo-card vintage-panel inspectable-photo" data-doc-cat="race"
           data-img="Screenshot%202026-12-04%20143433.png"
           data-title="YAKULTH RUN"
           data-caption="Yakult 2026 Run finisher documentation • Bib #50991 • Distance: 5.10 km • Pace: 5:34 /km • Time: 28m 25s • Cadence: 166 spm.">
-          <div class="doc-thumb-wrap">
+          <div class="photo-thumb-wrap">
             <img src="Screenshot%202026-12-04%20143433.png" alt="YAKULTH RUN documentation" />
           </div>
-          <div class="doc-body">
+          <div class="photo-body">
             <div>
-              <span class="doc-tag">Endurance Documentation &bull; 5 km</span>
+              <span class="photo-tag">Endurance Documentation &bull; 5 km</span>
               <h3>YAKULTH RUN</h3>
               <p>Bib #50991 &bull; 5.10 km &bull; 5:34/km pace &bull; 28m 25s &bull; 166 spm.</p>
             </div>
-            <span class="doc-inspect-hint">Inspect Full Frame &rarr;</span>
+            <span class="photo-inspect-hint">Inspect Full Frame &rarr;</span>
           </div>
         </article>
 
-        <article class="doc-card vintage-panel" data-doc-cat="park"
+        <article class="photo-card vintage-panel inspectable-photo" data-doc-cat="park"
           data-img="Screenshot%202026-12-04%20143531.png"
           data-title="PHOTO AT RIZAL PARK"
           data-caption="Documentation photo at Rizal Park reflecting national heritage, civic history, and service discipline.">
-          <div class="doc-thumb-wrap">
+          <div class="photo-thumb-wrap">
             <img src="Screenshot%202026-12-04%20143531.png" alt="PHOTO AT RIZAL PARK documentation" />
           </div>
-          <div class="doc-body">
+          <div class="photo-body">
             <div>
-              <span class="doc-tag">Heritage &amp; Field Record</span>
+              <span class="photo-tag">Heritage &amp; Field Record</span>
               <h3>PHOTO AT RIZAL PARK</h3>
               <p>On-site documentation at Rizal Park reflecting heritage and discipline.</p>
             </div>
-            <span class="doc-inspect-hint">Inspect Full Frame &rarr;</span>
+            <span class="photo-inspect-hint">Inspect Full Frame &rarr;</span>
           </div>
         </article>
       </div>
@@ -1062,20 +1114,13 @@
 
   </main>
 
-  <!-- Unified Popup Modal (Supports Section Choices + Full Image Lightbox) -->
-  <div id="universal-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-heading">
+  <!-- Single-Photo Lightbox Viewer -->
+  <div id="photo-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-heading">
     <div class="modal-window">
       <div class="modal-header">
-        <h3 id="modal-heading">Section Dossier</h3>
+        <h3 id="modal-heading">Photo Preview</h3>
         <button type="button" id="modal-close-btn" class="modal-close-btn">Close [ESC]</button>
       </div>
-
-      <div class="modal-tabs" id="modal-choice-tabs">
-        <button type="button" class="modal-tab-btn" data-modal-choice="achievements">Achievements &amp; Distinctions</button>
-        <button type="button" class="modal-tab-btn" data-modal-choice="cyber">Cyber-Academics &amp; BSCS-CF</button>
-        <button type="button" class="modal-tab-btn" data-modal-choice="gallery">Documentation Gallery</button>
-      </div>
-
       <div id="modal-body-content" class="modal-body-content"></div>
     </div>
   </div>
@@ -1128,7 +1173,7 @@
         });
       }
 
-      // 3. Achievement Filter
+      // 3. Achievement Filter + Highlight
       const achBtns = document.querySelectorAll("[data-ach-filter]");
       const achCards = document.querySelectorAll(".record-card");
       const achStatus = document.getElementById("ach-status");
@@ -1185,9 +1230,26 @@
         });
       });
 
-      // 5. Documentation Gallery Filter
+      // 5. My Style Filter
+      const styleBtns = document.querySelectorAll("[data-style-filter]");
+      const styleCards = document.querySelectorAll("#style-grid .photo-card");
+
+      styleBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const styleFilter = btn.getAttribute("data-style-filter");
+          styleBtns.forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+
+          styleCards.forEach(function (card) {
+            const cat = card.getAttribute("data-style-cat");
+            card.classList.toggle("hidden", styleFilter !== "all" && cat !== styleFilter);
+          });
+        });
+      });
+
+      // 6. Documentation Gallery Filter
       const docBtns = document.querySelectorAll("[data-doc-filter]");
-      const docCards = document.querySelectorAll(".doc-card");
+      const docCards = document.querySelectorAll("#gallery-grid .photo-card");
 
       docBtns.forEach(function (btn) {
         btn.addEventListener("click", function () {
@@ -1202,66 +1264,20 @@
         });
       });
 
-      // 6. Popup Choices for Sections + Image Lightbox
-      const modal = document.getElementById("universal-modal");
+      // 7. Single-Photo Lightbox Inspection
+      const modal = document.getElementById("photo-modal");
       const modalHeading = document.getElementById("modal-heading");
       const modalBody = document.getElementById("modal-body-content");
       const modalClose = document.getElementById("modal-close-btn");
-      const modalTabsWrap = document.getElementById("modal-choice-tabs");
-      const modalTabBtns = document.querySelectorAll("[data-modal-choice]");
 
-      function openSectionPopup(sectionKey) {
-        if (!modal || !modalHeading || !modalBody) return;
-        if (modalTabsWrap) modalTabsWrap.style.display = "flex";
-
-        modalTabBtns.forEach(function (t) {
-          t.classList.toggle("active", t.getAttribute("data-modal-choice") === sectionKey);
-        });
-
-        if (sectionKey === "achievements") {
-          modalHeading.textContent = "Achievements & Distinctions";
-          const clone = document.getElementById("achievements-grid").cloneNode(true);
-          clone.querySelectorAll(".record-card").forEach(function (c) { c.classList.remove("hidden"); });
-          modalBody.innerHTML = "";
-          modalBody.appendChild(clone);
-        } else if (sectionKey === "cyber") {
-          modalHeading.textContent = "Cyber-Academics & BSCS-CF Progress";
-          const clone = document.getElementById("course-grid").cloneNode(true);
-          clone.querySelectorAll(".course-tile").forEach(function (c) { c.classList.remove("hidden"); });
-          modalBody.innerHTML = "<p style='margin-bottom:0.85rem;font-size:0.92rem;'><strong>BSCS-CF</strong> &bull; Year 2 Term 2 Enrolled Courses &amp; Completed Foundations</p>";
-          modalBody.appendChild(clone);
-        } else if (sectionKey === "gallery") {
-          modalHeading.textContent = "Documentation Gallery";
-          const clone = document.getElementById("gallery-grid").cloneNode(true);
-          clone.querySelectorAll(".doc-card").forEach(function (c) { c.classList.remove("hidden"); });
-          modalBody.innerHTML = "";
-          modalBody.appendChild(clone);
-        }
-
-        modal.classList.add("open");
-      }
-
-      document.querySelectorAll("[data-open-section]").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          openSectionPopup(btn.getAttribute("data-open-section"));
-        });
-      });
-
-      modalTabBtns.forEach(function (tabBtn) {
-        tabBtn.addEventListener("click", function () {
-          openSectionPopup(tabBtn.getAttribute("data-modal-choice"));
-        });
-      });
-
-      docCards.forEach(function (card) {
+      document.querySelectorAll(".inspectable-photo").forEach(function (card) {
         card.addEventListener("click", function () {
           const imgSrc = card.getAttribute("data-img");
           const title = card.getAttribute("data-title");
           const caption = card.getAttribute("data-caption");
 
           if (modal && modalHeading && modalBody) {
-            if (modalTabsWrap) modalTabsWrap.style.display = "none";
-            modalHeading.textContent = title || "Documentation";
+            modalHeading.textContent = title || "Photo Preview";
             modalBody.innerHTML =
               '<img class="lightbox-full" src="' + imgSrc + '" alt="' + (title || "") + '" />' +
               '<p style="font-family:\'EB Garamond\',serif;font-size:1.12rem;color:var(--ink-brown-muted);">' + (caption || "") + '</p>';
