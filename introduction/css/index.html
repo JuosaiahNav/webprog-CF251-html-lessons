@@ -137,7 +137,7 @@
 
     /* Sticky Header with JN Home Button */
     header {
-      background-color: rgba(28, 19, 14, 0.94);
+      background-color: rgba(28, 19, 14, 0.95);
       backdrop-filter: blur(8px);
       color: #f4ece0;
       border-bottom: 2px solid var(--brass);
@@ -343,6 +343,7 @@
     .pill-row {
       display: flex;
       flex-wrap: wrap;
+      justify-content: center;
       gap: 0.65rem;
       margin-bottom: 1.15rem;
     }
@@ -379,6 +380,7 @@
       font-size: 1.08rem;
       font-style: italic;
       color: #ead3a3;
+      text-align: center;
       margin-bottom: 1.35rem;
     }
 
@@ -427,10 +429,17 @@
       color: var(--ink-brown-muted);
     }
 
-    /* Cyber-Academics Panel */
+    /* Cyber-Academics Panel & Centered Course Grid */
     .cyber-panel {
-      padding: 1.65rem;
+      padding: 1.75rem;
       margin-bottom: 3.25rem;
+    }
+
+    .cyber-summary {
+      text-align: center;
+      font-size: 0.92rem;
+      color: var(--ink-brown-muted);
+      margin-bottom: 1rem;
     }
 
     .cyber-panel .pill-btn {
@@ -444,16 +453,18 @@
 
     .course-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
-      gap: 0.85rem;
-      margin-top: 1rem;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 250px));
+      justify-content: center;
+      gap: 0.9rem;
+      margin-top: 1.15rem;
     }
 
     .course-tile {
       background: rgba(154, 118, 72, 0.13);
       border: 1px solid var(--panel-line);
       border-top: 3px solid var(--status-passed);
-      padding: 0.82rem 0.95rem;
+      padding: 0.85rem 0.95rem;
+      text-align: left;
       transition: transform 0.28s var(--spring-ease), box-shadow 0.28s var(--spring-ease), border-color 0.25s ease;
     }
 
@@ -471,16 +482,22 @@
       box-shadow: 0 10px 20px rgba(0, 0, 0, 0.22);
     }
 
+    .course-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
     .course-code {
       font-weight: 700;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       letter-spacing: 0.04em;
       color: var(--ink-dark);
     }
 
-    .course-units {
-      float: right;
-      font-size: 0.75rem;
+    .course-grade {
+      font-size: 0.78rem;
       font-weight: 700;
       color: var(--mahogany);
     }
@@ -489,12 +506,12 @@
       display: block;
       font-size: 0.8rem;
       color: var(--ink-brown-muted);
-      margin-top: 0.2rem;
+      margin-top: 0.25rem;
     }
 
     .course-badge {
       display: inline-block;
-      margin-top: 0.45rem;
+      margin-top: 0.5rem;
       font-size: 0.66rem;
       font-weight: 700;
       text-transform: uppercase;
@@ -815,121 +832,294 @@
       </div>
     </section>
 
-    <!-- Cyber-Academics Flowchart Section (Excludes PEDUTRI & UNDSELF) -->
+    <!-- Cyber-Academics & Recorded Subjects (Excludes PEDUTRI & UNDSELF) -->
     <section id="cyber-academics">
       <div class="sec-head">
         <h2>Cyber-Academics &amp; BSCS-CF Progress</h2>
       </div>
 
       <div class="cyber-panel vintage-panel">
-        <p style="font-size: 0.92rem; color: var(--ink-brown-muted); margin-bottom: 0.85rem;">
-          Program: <strong style="color: var(--ink-dark);">BS Computer Science — Specialization in Cybersecurity &amp; Forensics (BSCS-CF)</strong> &bull; Computing &amp; Core CS Subjects.
+        <p class="cyber-summary">
+          Program: <strong style="color: var(--ink-dark);">BS Computer Science — Specialization in Cybersecurity &amp; Forensics (CF251)</strong> &bull; Term GPAs Recorded: <strong style="color: var(--ink-dark);">2.40 &rarr; 3.10 &rarr; 1.98 &rarr; 3.21</strong>
         </p>
 
-        <div class="pill-row" role="group" aria-label="Filter Courses">
-          <button type="button" class="pill-btn active" data-course-filter="all">All CS Subjects</button>
-          <button type="button" class="pill-btn" data-course-filter="passed">Completed / Passed</button>
+        <div class="pill-row" role="group" aria-label="Filter Subjects">
+          <button type="button" class="pill-btn active" data-course-filter="all">All Recorded Subjects</button>
+          <button type="button" class="pill-btn" data-course-filter="passed">Graded / Completed</button>
           <button type="button" class="pill-btn" data-course-filter="enrolled">Current Term (Y2 T2)</button>
         </div>
 
         <div class="course-grid" id="course-grid">
+          <!-- Term 1 (GPA 2.40) -->
           <div class="course-tile passed" data-status="passed">
-            <span class="course-units">2.5u</span>
-            <div class="course-code">INTCOMC</div>
-            <span class="course-name">Intro to Computing (Y1 T1)</span>
-            <span class="course-badge">Passed</span>
-          </div>
-          <div class="course-tile passed" data-status="passed">
-            <span class="course-units">1.0u</span>
-            <div class="course-code">PROGCON</div>
-            <span class="course-name">Programming Concepts (Y1 T1)</span>
-            <span class="course-badge">Passed</span>
-          </div>
-          <div class="course-tile passed" data-status="passed">
-            <span class="course-units">3.5u</span>
-            <div class="course-code">INPROLA</div>
-            <span class="course-name">Intro to Programming Logic &amp; Algo (Y1 T2)</span>
-            <span class="course-badge">Passed</span>
-          </div>
-          <div class="course-tile passed" data-status="passed">
-            <span class="course-units">2.5u</span>
-            <div class="course-code">COMPORG</div>
-            <span class="course-name">Computer Organization (Y1 T2)</span>
-            <span class="course-badge">Passed</span>
-          </div>
-          <div class="course-tile passed" data-status="passed">
-            <span class="course-units">1.5u</span>
-            <div class="course-code">DASTRUC</div>
-            <span class="course-name">Data Structures (Y1 T3)</span>
-            <span class="course-badge">Passed</span>
-          </div>
-          <div class="course-tile passed" data-status="passed">
-            <span class="course-units">1.5u</span>
-            <div class="course-code">OPESYST</div>
-            <span class="course-name">Operating Systems (Y1 T3)</span>
-            <span class="course-badge">Passed</span>
-          </div>
-          <div class="course-tile passed" data-status="passed">
-            <span class="course-units">1.5u</span>
-            <div class="course-code">DNETCOM</div>
-            <span class="course-name">Data Communications &amp; Networking (Y1 T3)</span>
-            <span class="course-badge">Passed</span>
-          </div>
-          <div class="course-tile passed" data-status="passed">
-            <span class="course-units">3.0u</span>
-            <div class="course-code">AUTOMAT</div>
-            <span class="course-name">Automata &amp; Formal Languages (Y2 T1)</span>
-            <span class="course-badge">Passed</span>
-          </div>
-          <div class="course-tile passed" data-status="passed">
-            <span class="course-units">3.5u</span>
-            <div class="course-code">DATAMA1</div>
-            <span class="course-name">Data Management 1 (Y2 T1)</span>
-            <span class="course-badge">Passed</span>
-          </div>
-          <div class="course-tile passed" data-status="passed">
-            <span class="course-units">3.5u</span>
-            <div class="course-code">DESALGO</div>
-            <span class="course-name">Design &amp; Analysis of Algorithms (Y2 T1)</span>
-            <span class="course-badge">Passed</span>
+            <div class="course-top">
+              <span class="course-code">PROGCON</span>
+              <span class="course-grade">Final: 1.0</span>
+            </div>
+            <span class="course-name">Programming Concepts and Logic (T1)</span>
+            <span class="course-badge">Completed</span>
           </div>
 
-          <!-- Year 2 Term 2 CS/Cyber Subjects -->
+          <div class="course-tile passed" data-status="passed">
+            <div class="course-top">
+              <span class="course-code">NATSER1</span>
+              <span class="course-grade">Final: 4.0</span>
+            </div>
+            <span class="course-name">National Service 1 (T1)</span>
+            <span class="course-badge">Completed</span>
+          </div>
+
+          <div class="course-tile passed" data-status="passed">
+            <div class="course-top">
+              <span class="course-code">MATWORL</span>
+              <span class="course-grade">Final: 1.5</span>
+            </div>
+            <span class="course-name">Mathematics in the Modern World (T1)</span>
+            <span class="course-badge">Completed</span>
+          </div>
+
+          <div class="course-tile passed" data-status="passed">
+            <div class="course-top">
+              <span class="course-code">SCITECS</span>
+              <span class="course-grade">Final: 3.0</span>
+            </div>
+            <span class="course-name">Science Technology and Society (T1)</span>
+            <span class="course-badge">Completed</span>
+          </div>
+
+          <div class="course-tile passed" data-status="passed">
+            <div class="course-top">
+              <span class="course-code">INTCOMC</span>
+              <span class="course-grade">Final: 2.5</span>
+            </div>
+            <span class="course-name">Introduction to Computing for CS and IT (T1)</span>
+            <span class="course-badge">Completed</span>
+          </div>
+
+          <!-- Term 2 (GPA 3.10) -->
+          <div class="course-tile passed" data-status="passed">
+            <div class="course-top">
+              <span class="course-code">COMPORG</span>
+              <span class="course-grade">Final: 2.5</span>
+            </div>
+            <span class="course-name">Computer Organization (T2)</span>
+            <span class="course-badge">Completed</span>
+          </div>
+
+          <div class="course-tile passed" data-status="passed">
+            <div class="course-top">
+              <span class="course-code">INTCALC</span>
+              <span class="course-grade">Final: 2.0</span>
+            </div>
+            <span class="course-name">Introduction to Calculus (T2)</span>
+            <span class="course-badge">Completed</span>
+          </div>
+
+          <div class="course-tile passed" data-status="passed">
+            <div class="course-top">
+              <span class="course-code">INPROLA</span>
+              <span class="course-grade">Final: 3.5</span>
+            </div>
+            <span class="course-name">Introduction to Programming Languages (T2)</span>
+            <span class="course-badge">Completed</span>
+          </div>
+
+          <div class="course-tile passed" data-status="passed">
+            <div class="course-top">
+              <span class="course-code">NATSER2</span>
+              <span class="course-grade">Final: 3.5</span>
+            </div>
+            <span class="course-name">National Service 2 (T2)</span>
+            <span class="course-badge">Completed</span>
+          </div>
+
+          <div class="course-tile passed" data-status="passed">
+            <div class="course-top">
+              <span class="course-code">CONWORL</span>
+              <span class="course-grade">Final: 4.0</span>
+            </div>
+            <span class="course-name">Contemporary World (T2)</span>
+            <span class="course-badge">Completed</span>
+          </div>
+
+          <div class="course-tile passed" data-status="passed">
+            <div class="course-top">
+              <span class="course-code">PURPCOM</span>
+              <span class="course-grade">Final: 3.5</span>
+            </div>
+            <span class="course-name">Purposive Communication (T2)</span>
+            <span class="course-badge">Completed</span>
+          </div>
+
+          <!-- AY 2025-2026, 3rd Term (GPA 1.98) -->
+          <div class="course-tile passed" data-status="passed">
+            <div class="course-top">
+              <span class="course-code">DISCRET</span>
+              <span class="course-grade">Final: 1.0</span>
+            </div>
+            <span class="course-name">Discrete Mathematics (AY25-26 T3)</span>
+            <span class="course-badge">Completed</span>
+          </div>
+
+          <div class="course-tile passed" data-status="passed">
+            <div class="course-top">
+              <span class="course-code">ARTAPRE</span>
+              <span class="course-grade">Final: 2.0</span>
+            </div>
+            <span class="course-name">Art Appreciation (AY25-26 T3)</span>
+            <span class="course-badge">Completed</span>
+          </div>
+
+          <div class="course-tile passed" data-status="passed">
+            <div class="course-top">
+              <span class="course-code">GETHICS</span>
+              <span class="course-grade">Final: 3.5</span>
+            </div>
+            <span class="course-name">Ethics (AY25-26 T3)</span>
+            <span class="course-badge">Completed</span>
+          </div>
+
+          <div class="course-tile passed" data-status="passed">
+            <div class="course-top">
+              <span class="course-code">OPESYST</span>
+              <span class="course-grade">Final: 1.5</span>
+            </div>
+            <span class="course-name">Operating System (AY25-26 T3)</span>
+            <span class="course-badge">Completed</span>
+          </div>
+
+          <div class="course-tile passed" data-status="passed">
+            <div class="course-top">
+              <span class="course-code">DASTRUC</span>
+              <span class="course-grade">Final: 1.5</span>
+            </div>
+            <span class="course-name">Data Structures (AY25-26 T3)</span>
+            <span class="course-badge">Completed</span>
+          </div>
+
+          <div class="course-tile passed" data-status="passed">
+            <div class="course-top">
+              <span class="course-code">PEDUONE</span>
+              <span class="course-grade">Final: 4.0</span>
+            </div>
+            <span class="course-name">Physical Education 1 (AY25-26 T3)</span>
+            <span class="course-badge">Completed</span>
+          </div>
+
+          <div class="course-tile passed" data-status="passed">
+            <div class="course-top">
+              <span class="course-code">QUAMET1</span>
+              <span class="course-grade">Final: 1.0</span>
+            </div>
+            <span class="course-name">Probability and Statistics (AY25-26 T3)</span>
+            <span class="course-badge">Completed</span>
+          </div>
+
+          <!-- AY 2026-2027, 1st Term (GPA 3.21) -->
+          <div class="course-tile passed" data-status="passed">
+            <div class="course-top">
+              <span class="course-code">DATAMA1</span>
+              <span class="course-grade">Final: 3.5</span>
+            </div>
+            <span class="course-name">Database Management 1 (AY26-27 T1)</span>
+            <span class="course-badge">Completed</span>
+          </div>
+
+          <div class="course-tile passed" data-status="passed">
+            <div class="course-top">
+              <span class="course-code">USERDES</span>
+              <span class="course-grade">Final: 4.0</span>
+            </div>
+            <span class="course-name">UI/UX Design and Programming (AY26-27 T1)</span>
+            <span class="course-badge">Completed</span>
+          </div>
+
+          <div class="course-tile passed" data-status="passed">
+            <div class="course-top">
+              <span class="course-code">DESALGO</span>
+              <span class="course-grade">Final: 3.5</span>
+            </div>
+            <span class="course-name">Design and Analysis of Algorithm (AY26-27 T1)</span>
+            <span class="course-badge">Completed</span>
+          </div>
+
+          <div class="course-tile passed" data-status="passed">
+            <div class="course-top">
+              <span class="course-code">AUTOMAT</span>
+              <span class="course-grade">Final: 3.0</span>
+            </div>
+            <span class="course-name">Automata Theory (AY26-27 T1)</span>
+            <span class="course-badge">Completed</span>
+          </div>
+
+          <div class="course-tile passed" data-status="passed">
+            <div class="course-top">
+              <span class="course-code">PEDUTWO</span>
+              <span class="course-grade">Final: 4.0</span>
+            </div>
+            <span class="course-name">Physical Education 2 (AY26-27 T1)</span>
+            <span class="course-badge">Completed</span>
+          </div>
+
+          <div class="course-tile passed" data-status="passed">
+            <div class="course-top">
+              <span class="course-code">DNETCOM</span>
+              <span class="course-grade">Final: 1.5</span>
+            </div>
+            <span class="course-name">Network Security, Storage and Data Comm. (AY26-27 T1)</span>
+            <span class="course-badge">Completed</span>
+          </div>
+
+          <!-- Current Term (Y2 T2) -->
           <div class="course-tile enrolled" data-status="enrolled">
-            <span class="course-units">Y2 T2</span>
-            <div class="course-code">WEBPROG</div>
-            <span class="course-name">Web Programming (Prereq: USERDES)</span>
+            <div class="course-top">
+              <span class="course-code">WEBPROG</span>
+              <span class="course-grade">Y2 T2</span>
+            </div>
+            <span class="course-name">Web Programming</span>
             <span class="course-badge">Enrolled</span>
           </div>
+
           <div class="course-tile enrolled" data-status="enrolled">
-            <span class="course-units">Y2 T2</span>
-            <div class="course-code">DATAMA2</div>
-            <span class="course-name">Data Management 2 (Prereq: DATAMA1)</span>
+            <div class="course-top">
+              <span class="course-code">DATAMA2</span>
+              <span class="course-grade">Y2 T2</span>
+            </div>
+            <span class="course-name">Data Management 2</span>
             <span class="course-badge">Enrolled</span>
           </div>
+
           <div class="course-tile enrolled" data-status="enrolled">
-            <span class="course-units">Y2 T2</span>
-            <div class="course-code">PEMBEDS</div>
-            <span class="course-name">Embedded Systems (Prereq: DASTRUC)</span>
+            <div class="course-top">
+              <span class="course-code">PEMBEDS</span>
+              <span class="course-grade">Y2 T2</span>
+            </div>
+            <span class="course-name">Embedded Systems</span>
             <span class="course-badge">Enrolled</span>
           </div>
+
           <div class="course-tile enrolled" data-status="enrolled">
-            <span class="course-units">Y2 T2</span>
-            <div class="course-code">PHYSIC1</div>
+            <div class="course-top">
+              <span class="course-code">PHYSIC1</span>
+              <span class="course-grade">Y2 T2</span>
+            </div>
             <span class="course-name">Physics for Computing 1</span>
             <span class="course-badge">Enrolled</span>
           </div>
+
           <div class="course-tile enrolled" data-status="enrolled">
-            <span class="course-units">Y2 T2</span>
-            <div class="course-code">INFOSEC</div>
-            <span class="course-name">Information Security (Prereq: DNETCOM)</span>
+            <div class="course-top">
+              <span class="course-code">INFOSEC</span>
+              <span class="course-grade">Y2 T2</span>
+            </div>
+            <span class="course-name">Information Security</span>
             <span class="course-badge">Enrolled</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- My Style Section (Formal Wear, Ivy League, Corporate, Amekaji & Surplus) -->
+    <!-- My Style Section -->
     <section id="my-style">
       <div class="sec-head">
         <h2>My Style</h2>
@@ -1213,7 +1403,7 @@
         });
       });
 
-      // 4. Cyber-Academics Course Filter
+      // 4. Subject Filter
       const courseBtns = document.querySelectorAll("[data-course-filter]");
       const courseTiles = document.querySelectorAll(".course-tile");
 
