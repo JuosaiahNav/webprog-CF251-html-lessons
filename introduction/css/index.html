@@ -10,14 +10,12 @@
 
   <style>
     :root {
-      /* Rich Warm Brown & Sepia Vintage Palette */
       --bg-brown-deep: #241a14;
       --bg-brown-mid: #32241b;
       --panel-parchment: #efe5d3;
       --panel-parchment-hi: #f8f1e4;
       --ink-dark: #211711;
       --ink-brown-muted: #5c493b;
-      --espresso: #2c1e16;
       --mahogany: #6d2922;
       --brass: #c89d4c;
       --brass-bright: #e3bc6a;
@@ -36,7 +34,6 @@
       --panel-parchment-hi: #33251d;
       --ink-dark: #f4ece0;
       --ink-brown-muted: #cbbba6;
-      --espresso: #120c09;
       --mahogany: #9e3d33;
       --brass: #d4aa56;
       --brass-bright: #f0cb7d;
@@ -63,7 +60,6 @@
       min-height: 100vh;
       position: relative;
       overflow-x: hidden;
-      /* Warm brown vignette + dynamic cursor lantern glow */
       background-image:
         radial-gradient(680px circle at var(--cursor-x) var(--cursor-y), rgba(227, 188, 106, 0.22), transparent 62%),
         radial-gradient(circle at 50% 0%, rgba(109, 41, 34, 0.22), transparent 55%),
@@ -71,7 +67,7 @@
       transition: background-color 0.35s ease, color 0.35s ease;
     }
 
-    /* Vintage Fine Grain & Woven Linen Texture Overlay */
+    /* Vintage Fine Grain Texture Overlay */
     body::before {
       content: "";
       position: fixed;
@@ -83,12 +79,11 @@
       mix-blend-mode: overlay;
     }
 
-    header, main, footer, .lightbox {
+    header, main, footer, .modal-backdrop {
       position: relative;
       z-index: 2;
     }
 
-    /* Top Scroll Indicator */
     #scroll-progress {
       position: fixed;
       top: 0;
@@ -100,7 +95,7 @@
       transition: width 0.12s linear;
     }
 
-    /* Dynamic Cursor Glow Ring */
+    /* Dynamic Cursor Glow */
     #cursor-glow {
       position: fixed;
       top: 0;
@@ -125,7 +120,6 @@
       box-shadow: 0 0 36px rgba(227, 188, 106, 0.55);
     }
 
-    /* Heritage Brown & Brass Ribbon */
     .ribbon-bar {
       height: 7px;
       background: repeating-linear-gradient(
@@ -141,7 +135,7 @@
       );
     }
 
-    /* Sticky Header */
+    /* Minimal Centered Sticky Header */
     header {
       background-color: rgba(28, 19, 14, 0.94);
       backdrop-filter: blur(8px);
@@ -156,69 +150,25 @@
     .nav-inner {
       max-width: 1140px;
       margin: 0 auto;
-      padding: 0.85rem 1.5rem;
+      padding: 0.9rem 1.5rem;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-    }
-
-    .brand-mark {
-      display: flex;
-      align-items: center;
-      gap: 0.8rem;
-      text-decoration: none;
-      color: #f4ece0;
-    }
-
-    .crest-emblem {
-      width: 42px;
-      height: 42px;
-      border: 1.5px solid var(--brass);
-      border-radius: 5px;
-      display: grid;
-      place-items: center;
-      font-family: 'Cinzel', serif;
-      font-weight: 700;
-      font-size: 1rem;
-      color: var(--brass-bright);
-      background: rgba(200, 157, 76, 0.08);
-    }
-
-    .brand-name {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.15rem;
-      font-weight: 700;
-      display: block;
-    }
-
-    .brand-motto {
-      font-size: 0.68rem;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      color: #dec493;
-      display: block;
-    }
-
-    .nav-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 1.15rem;
+      justify-content: center;
+      gap: 1.4rem;
     }
 
     nav ul {
       list-style: none;
       display: flex;
       flex-wrap: wrap;
-      gap: 1.1rem;
+      gap: 1.35rem;
     }
 
     nav a {
       color: #efe5d3;
       text-decoration: none;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.09em;
@@ -236,7 +186,7 @@
       background: transparent;
       color: var(--brass-bright);
       border: 1px solid var(--brass);
-      padding: 0.38rem 0.78rem;
+      padding: 0.4rem 0.85rem;
       font-size: 0.74rem;
       font-weight: 600;
       text-transform: uppercase;
@@ -258,7 +208,7 @@
       padding: 2.35rem 1.5rem 4.5rem;
     }
 
-    /* Shared Vintage Paper Panel Styling + Smooth Pop-Out */
+    /* Vintage Paper Panels with Pop-Out Physics */
     .vintage-panel {
       background-color: var(--panel-parchment);
       background-image:
@@ -290,7 +240,7 @@
         inset 0 1px 0 rgba(255, 252, 245, 0.7);
     }
 
-    /* Hero Dossier */
+    /* Clean Hero Card (No 4-box stat strip) */
     .hero-dossier {
       border-top: 4px solid var(--brass);
       padding: 2.25rem;
@@ -299,7 +249,7 @@
       gap: 2.25rem;
       align-items: center;
       position: relative;
-      margin-bottom: 3.1rem;
+      margin-bottom: 2.25rem;
     }
 
     .hero-dossier::after {
@@ -338,75 +288,57 @@
       margin-top: 0.45rem;
     }
 
-    .kicker {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.16em;
-      color: var(--mahogany);
-      border-bottom: 1.5px solid var(--brass);
-      padding-bottom: 2px;
-      margin-bottom: 0.6rem;
-    }
-
     .hero-text h1 {
       font-family: 'Playfair Display', serif;
-      font-size: clamp(1.9rem, 3.4vw, 2.65rem);
+      font-size: clamp(2rem, 3.6vw, 2.75rem);
       color: var(--ink-dark);
       line-height: 1.15;
-      margin-bottom: 0.65rem;
+      margin-bottom: 0.75rem;
     }
 
     .hero-quote {
       font-family: 'EB Garamond', serif;
-      font-size: 1.2rem;
+      font-size: 1.24rem;
       color: var(--ink-brown-muted);
-      margin-bottom: 1.3rem;
       max-width: 66ch;
+      margin-bottom: 1.35rem;
     }
 
-    .stat-strip {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
-      gap: 0.85rem;
-      padding-top: 1rem;
+    /* Popup Choices Launcher Bar */
+    .popup-launcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      padding-top: 1.1rem;
       border-top: 1px solid var(--panel-line);
     }
 
-    .stat-cell {
-      background: rgba(154, 118, 72, 0.12);
-      padding: 0.65rem 0.85rem;
-      border-left: 3px solid var(--brass);
-      transition: transform 0.28s var(--spring-ease), background-color 0.25s ease;
-    }
-
-    .stat-cell:hover {
-      transform: translateY(-3px);
-      background: rgba(200, 157, 76, 0.22);
-    }
-
-    .stat-cell span {
-      display: block;
-      font-size: 0.66rem;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--mahogany);
+    .popup-choice-btn {
+      background: #2b1e16;
+      color: #f4ece0;
+      border: 1.5px solid var(--brass);
+      padding: 0.62rem 1.1rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
       font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: transform 0.28s var(--spring-ease), background-color 0.2s ease, color 0.2s ease, box-shadow 0.28s ease;
     }
 
-    .stat-cell strong {
-      font-size: 0.88rem;
-      color: var(--ink-dark);
+    .popup-choice-btn:hover {
+      background: var(--brass);
+      color: #1c120b;
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.28);
     }
 
-    /* Section Headers on Warm Brown Ground */
+    /* Clean Section Headers (No redundant right-side helper text) */
     .sec-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 0.6rem;
       border-bottom: 1.5px solid var(--brass);
       padding-bottom: 0.55rem;
       margin-bottom: 1.35rem;
@@ -419,19 +351,12 @@
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
     }
 
-    .sec-note {
-      font-family: 'EB Garamond', serif;
-      font-style: italic;
-      color: var(--brass-bright);
-      font-size: 1.05rem;
-    }
-
     /* Filter Pills */
     .pill-row {
       display: flex;
       flex-wrap: wrap;
       gap: 0.65rem;
-      margin-bottom: 1rem;
+      margin-bottom: 1.15rem;
     }
 
     .pill-btn {
@@ -512,17 +437,6 @@
     .record-card p {
       font-size: 0.9rem;
       color: var(--ink-brown-muted);
-    }
-
-    .record-meta {
-      margin-top: 0.65rem;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: #9e6c1c;
-    }
-
-    body.dark-archive .record-meta {
-      color: var(--brass-bright);
     }
 
     /* Cyber-Academics Panel */
@@ -692,12 +606,12 @@
       color: var(--brass-bright);
     }
 
-    /* Lightbox Modal */
-    .lightbox {
+    /* Section & Lightbox Popups */
+    .modal-backdrop {
       position: fixed;
       inset: 0;
       background: rgba(14, 9, 6, 0.88);
-      backdrop-filter: blur(4px);
+      backdrop-filter: blur(5px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -705,28 +619,28 @@
       z-index: 20000;
     }
 
-    .lightbox.open {
+    .modal-backdrop.open {
       display: flex;
     }
 
-    .lightbox-box {
+    .modal-window {
       background: var(--panel-parchment);
       color: var(--ink-dark);
       border: 2px solid var(--brass);
-      max-width: 780px;
+      max-width: 920px;
       width: 100%;
-      max-height: 90vh;
+      max-height: 88vh;
       overflow-y: auto;
-      padding: 1.5rem;
+      padding: 1.75rem;
       position: relative;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
-      animation: modalPop 0.28s var(--spring-ease);
+      animation: modalPop 0.3s var(--spring-ease);
     }
 
     @keyframes modalPop {
       from {
         opacity: 0;
-        transform: scale(0.94) translateY(10px);
+        transform: scale(0.93) translateY(12px);
       }
       to {
         opacity: 1;
@@ -734,30 +648,72 @@
       }
     }
 
-    .lightbox-close {
-      position: sticky;
-      top: 0;
-      float: right;
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      border-bottom: 1.5px solid var(--brass);
+      padding-bottom: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .modal-header h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.45rem;
+      color: var(--ink-dark);
+    }
+
+    .modal-close-btn {
       background: var(--mahogany);
       color: #fff8ed;
       border: 1px solid var(--brass);
-      padding: 0.35rem 0.75rem;
+      padding: 0.4rem 0.85rem;
       font-weight: 700;
       cursor: pointer;
       font-size: 0.8rem;
       letter-spacing: 0.06em;
+      transition: transform 0.2s ease;
     }
 
-    .lightbox-box img {
+    .modal-close-btn:hover {
+      transform: scale(1.04);
+    }
+
+    .modal-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .modal-tab-btn {
+      background: rgba(44, 30, 22, 0.12);
+      color: var(--ink-dark);
+      border: 1px solid var(--panel-line);
+      padding: 0.45rem 0.9rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+    }
+
+    .modal-tab-btn.active {
+      background: var(--brass);
+      color: #1b110b;
+      border-color: var(--brass-bright);
+    }
+
+    .modal-body-content img.lightbox-full {
       width: 100%;
-      max-height: 62vh;
+      max-height: 60vh;
       object-fit: contain;
       background: #150e0a;
-      margin: 0.75rem 0 1rem;
+      margin-bottom: 0.9rem;
       display: block;
     }
 
-    /* Footer */
     footer {
       background: #170f0b;
       color: #dfd2be;
@@ -787,6 +743,10 @@
         margin: 0 auto;
       }
 
+      .popup-launcher {
+        justify-content: center;
+      }
+
       #cursor-glow,
       body::before {
         display: none;
@@ -802,33 +762,24 @@
 
   <header>
     <div class="nav-inner">
-      <a href="#top" class="brand-mark">
-        <div class="crest-emblem">JN</div>
-        <div>
-          <span class="brand-name">Juosaiah Navida</span>
-          <span class="brand-motto">Varsity &bull; Service &bull; Cyber-Academics</span>
-        </div>
-      </a>
-
-      <div class="nav-actions">
-        <nav aria-label="Primary Sections">
-          <ul>
-            <li><a href="#achievements">Achievements</a></li>
-            <li><a href="#cyber-academics">Cyber-Academics</a></li>
-            <li><a href="#gallery">Documentation Gallery</a></li>
-          </ul>
-        </nav>
-        <button type="button" id="theme-mode-btn" class="mode-toggle">Mahogany Study Mode</button>
-      </div>
+      <nav aria-label="Primary Sections">
+        <ul>
+          <li><a href="#achievements">Achievements</a></li>
+          <li><a href="#cyber-academics">Cyber-Academics</a></li>
+          <li><a href="#gallery">Documentation Gallery</a></li>
+        </ul>
+      </nav>
+      <button type="button" id="theme-mode-btn" class="mode-toggle">Mahogany Study Mode</button>
     </div>
   </header>
 
   <main id="top">
 
-    <!-- Hero Profile -->
+    <!-- Clean Hero Profile with Popup Section Choices -->
     <section class="hero-dossier vintage-panel">
       <div class="portrait-box">
-        <img src="Media%20(4).jpg" alt="Juosaiah Navida Profile Portrait" />
+        <img src="new_pfp.jpg" alt="Juosaiah Navida Profile Portrait" />
+        <div class="portrait-caption">BSCS-CF &bull; Makati &amp; Pateros</div>
       </div>
 
       <div class="hero-text">
@@ -837,23 +788,17 @@
           Disciplined student-athlete and Computer Science scholar specializing in Cybersecurity &amp; Forensics with a Cloud Computing &amp; Virtualization track—shaped by endurance running, varsity competition, and uniformed service preparation.
         </p>
 
-        <div class="stat-strip">
-          <div class="stat-cell">
-            <span>Endurance Peak</span>
-            <strong>21 km Marathon Finisher</strong>
-          </div>
-          <div class="stat-cell">
-            <span>Service Exams</span>
-            <strong>PMMA &amp; PNPA Passer (2025)</strong>
-          </div>
-          <div class="stat-cell">
-            <span>Campus Leadership</span>
-            <strong>Film Makers Club Pres.</strong>
-          </div>
-          <div class="stat-cell">
-            <span>Academic Track</span>
-            <strong>BSCS-CF &bull; Cloud/Virt.</strong>
-          </div>
+        <!-- Interactive Popup Choices -->
+        <div class="popup-launcher" role="group" aria-label="Open Section Popups">
+          <button type="button" class="popup-choice-btn" data-open-section="achievements">
+            &#9733; Popup: Achievements &amp; Distinctions
+          </button>
+          <button type="button" class="popup-choice-btn" data-open-section="cyber">
+            &#9881; Popup: Cyber-Academics &amp; BSCS-CF
+          </button>
+          <button type="button" class="popup-choice-btn" data-open-section="gallery">
+            &#9635; Popup: Documentation Gallery
+          </button>
         </div>
       </div>
     </section>
@@ -862,7 +807,6 @@
     <section id="achievements">
       <div class="sec-head">
         <h2>Achievements &amp; Distinctions</h2>
-        <span class="sec-note">Filter by discipline or click any panel to inspect</span>
       </div>
 
       <div class="pill-row" role="group" aria-label="Filter Achievements by Field">
@@ -875,63 +819,52 @@
       <p id="ach-status" class="live-banner">Displaying all 8 recorded milestones across school athletics/leadership, uniformed service exams, and endurance running.</p>
 
       <div class="cards-grid" id="achievements-grid">
-        <!-- Pateros Catholic School -->
         <article class="record-card vintage-panel" data-field="pateros" data-detail="Completed Summer Clinic 2023 at Pateros Catholic School, building foundational athletic conditioning and discipline.">
           <span class="record-tag">Pateros Catholic School &bull; 2023</span>
           <h3>Completed Summer Clinic 2023</h3>
           <p>Completed structured summer athletic clinic training at Pateros Catholic School.</p>
-          <div class="record-meta">Click to highlight panel &rarr;</div>
         </article>
 
         <article class="record-card vintage-panel" data-field="pateros" data-detail="Awarded Gold Medalist at Summer Clinic 2023 (Pateros Catholic School) for top competitive performance.">
           <span class="record-tag">Pateros Catholic School &bull; 2023</span>
           <h3>Gold Medalist — Summer Clinic 2023</h3>
           <p>Earned first-place Gold Medal distinction during the Pateros Catholic School Summer Clinic.</p>
-          <div class="record-meta">Click to highlight panel &rarr;</div>
         </article>
 
         <article class="record-card vintage-panel" data-field="pateros" data-detail="Earned Silver Medalist honors at the Pateros Catholic School Senior High School Intramurals 2024.">
           <span class="record-tag">Pateros Catholic School &bull; 2024</span>
           <h3>Silver Medalist — SHS Intramurals 2024</h3>
           <p>Captured second-place Silver Medal in Senior High School Intramurals competition.</p>
-          <div class="record-meta">Click to highlight panel &rarr;</div>
         </article>
 
         <article class="record-card vintage-panel" data-field="pateros" data-detail="Served as Club President of the Film Makers Club at Pateros Catholic School for School Year 2024–2025.">
           <span class="record-tag">Pateros Catholic School &bull; SY 2024–2025</span>
           <h3>Club President — Film Makers Club</h3>
           <p>Led student filmmaking initiatives, production planning, and creative leadership for SY 2024–2025.</p>
-          <div class="record-meta">Click to highlight panel &rarr;</div>
         </article>
 
-        <!-- Uniformed Service Applications -->
         <article class="record-card vintage-panel" data-field="uniformed" data-detail="Passed the Philippine Merchant Marine Academy (PMMA) Entrance Examination in 2025.">
           <span class="record-tag">Uniformed Service &bull; 2025</span>
           <h3>PMMA Entrance Exam Passer 2025</h3>
           <p>Successfully passed the entrance examination for the Philippine Merchant Marine Academy.</p>
-          <div class="record-meta">Click to highlight panel &rarr;</div>
         </article>
 
         <article class="record-card vintage-panel" data-field="uniformed" data-detail="Passed the Philippine National Police Academy (PNPA) Entrance Examination in 2025 and completed second-stage evaluations.">
           <span class="record-tag">Uniformed Service &bull; 2025</span>
           <h3>PNPA Entrance Exam Passer 2025</h3>
           <p>Passed the Philippine National Police Academy written entrance exam and advanced through academy evaluations.</p>
-          <div class="record-meta">Click to highlight panel &rarr;</div>
         </article>
 
-        <!-- Endurance Sport -->
         <article class="record-card vintage-panel" data-field="endurance" data-detail="Finished the 21km Kabayanihan 2026 Marathon (Bib #22724, 21.97 km logged in 3h 14m at 8:51/km pace).">
           <span class="record-tag">Endurance Sport &bull; 2026</span>
           <h3>21km Kabayanihan 2026 Marathon Finisher</h3>
           <p>Completed the 21 km distance (21.97 km recorded, Bib #22724, 3h 14m, 8:51/km average pace).</p>
-          <div class="record-meta">Click to highlight panel &rarr;</div>
         </article>
 
         <article class="record-card vintage-panel" data-field="endurance" data-detail="Completed the 5km Yakult 2026 Run (Bib #50991, 5.10 km in 28m 25s at 5:34/km pace and 166 spm cadence).">
           <span class="record-tag">Endurance Sport &bull; 2026</span>
           <h3>5km Yakult 2026 Run Finisher</h3>
           <p>Completed the 5 km event (5.10 km recorded, Bib #50991, 28m 25s, 5:34/km pace, 166 spm).</p>
-          <div class="record-meta">Click to highlight panel &rarr;</div>
         </article>
       </div>
     </section>
@@ -940,7 +873,6 @@
     <section id="cyber-academics">
       <div class="sec-head">
         <h2>Cyber-Academics &amp; BSCS-CF Progress</h2>
-        <span class="sec-note">Interactive curriculum matrix from flowchart</span>
       </div>
 
       <div class="cyber-panel vintage-panel">
@@ -1022,7 +954,6 @@
             <span class="course-badge">Passed</span>
           </div>
 
-          <!-- Year 2 Term 2 (Enrolled / Current) -->
           <div class="course-tile enrolled" data-status="enrolled">
             <span class="course-units">Y2 T2</span>
             <div class="course-code">WEBPROG</div>
@@ -1067,7 +998,6 @@
     <section id="gallery">
       <div class="sec-head">
         <h2>Documentation Gallery</h2>
-        <span class="sec-note">Click any panel to inspect full documentation</span>
       </div>
 
       <div class="pill-row" role="group" aria-label="Filter Documentation">
@@ -1132,13 +1062,21 @@
 
   </main>
 
-  <!-- Lightbox Modal -->
-  <div id="lightbox-modal" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
-    <div class="lightbox-box">
-      <button type="button" id="lightbox-close" class="lightbox-close">Close [ESC]</button>
-      <h3 id="lightbox-title" style="font-family: 'Cinzel', 'Playfair Display', serif; font-size: 1.3rem; letter-spacing: 0.05em;"></h3>
-      <img id="lightbox-img" src="" alt="" />
-      <p id="lightbox-caption" style="font-family: 'EB Garamond', serif; font-size: 1.12rem; color: var(--ink-brown-muted);"></p>
+  <!-- Unified Popup Modal (Supports Section Choices + Full Image Lightbox) -->
+  <div id="universal-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-heading">
+    <div class="modal-window">
+      <div class="modal-header">
+        <h3 id="modal-heading">Section Dossier</h3>
+        <button type="button" id="modal-close-btn" class="modal-close-btn">Close [ESC]</button>
+      </div>
+
+      <div class="modal-tabs" id="modal-choice-tabs">
+        <button type="button" class="modal-tab-btn" data-modal-choice="achievements">Achievements &amp; Distinctions</button>
+        <button type="button" class="modal-tab-btn" data-modal-choice="cyber">Cyber-Academics &amp; BSCS-CF</button>
+        <button type="button" class="modal-tab-btn" data-modal-choice="gallery">Documentation Gallery</button>
+      </div>
+
+      <div id="modal-body-content" class="modal-body-content"></div>
     </div>
   </div>
 
@@ -1163,7 +1101,7 @@
         }
       });
 
-      document.querySelectorAll("a, button, .vintage-panel, .course-tile, .stat-cell").forEach(function (el) {
+      document.querySelectorAll("a, button, .vintage-panel, .course-tile").forEach(function (el) {
         el.addEventListener("mouseenter", function () {
           document.body.classList.add("cursor-pop");
         });
@@ -1181,7 +1119,7 @@
         }
       });
 
-      // 2. Warm Brown Parchment vs. Mahogany Study Mode Toggle
+      // 2. Theme Toggle
       if (modeBtn) {
         modeBtn.addEventListener("click", function () {
           document.body.classList.toggle("dark-archive");
@@ -1190,7 +1128,7 @@
         });
       }
 
-      // 3. Achievement Filter + Panel Click Highlight
+      // 3. Achievement Filter
       const achBtns = document.querySelectorAll("[data-ach-filter]");
       const achCards = document.querySelectorAll(".record-card");
       const achStatus = document.getElementById("ach-status");
@@ -1247,14 +1185,9 @@
         });
       });
 
-      // 5. Documentation Gallery Filter & Lightbox Modal
+      // 5. Documentation Gallery Filter
       const docBtns = document.querySelectorAll("[data-doc-filter]");
       const docCards = document.querySelectorAll(".doc-card");
-      const lightbox = document.getElementById("lightbox-modal");
-      const lightboxClose = document.getElementById("lightbox-close");
-      const lightboxTitle = document.getElementById("lightbox-title");
-      const lightboxImg = document.getElementById("lightbox-img");
-      const lightboxCaption = document.getElementById("lightbox-caption");
 
       docBtns.forEach(function (btn) {
         btn.addEventListener("click", function () {
@@ -1269,11 +1202,56 @@
         });
       });
 
-      function closeLightbox() {
-        if (lightbox) {
-          lightbox.classList.remove("open");
+      // 6. Popup Choices for Sections + Image Lightbox
+      const modal = document.getElementById("universal-modal");
+      const modalHeading = document.getElementById("modal-heading");
+      const modalBody = document.getElementById("modal-body-content");
+      const modalClose = document.getElementById("modal-close-btn");
+      const modalTabsWrap = document.getElementById("modal-choice-tabs");
+      const modalTabBtns = document.querySelectorAll("[data-modal-choice]");
+
+      function openSectionPopup(sectionKey) {
+        if (!modal || !modalHeading || !modalBody) return;
+        if (modalTabsWrap) modalTabsWrap.style.display = "flex";
+
+        modalTabBtns.forEach(function (t) {
+          t.classList.toggle("active", t.getAttribute("data-modal-choice") === sectionKey);
+        });
+
+        if (sectionKey === "achievements") {
+          modalHeading.textContent = "Achievements & Distinctions";
+          const clone = document.getElementById("achievements-grid").cloneNode(true);
+          clone.querySelectorAll(".record-card").forEach(function (c) { c.classList.remove("hidden"); });
+          modalBody.innerHTML = "";
+          modalBody.appendChild(clone);
+        } else if (sectionKey === "cyber") {
+          modalHeading.textContent = "Cyber-Academics & BSCS-CF Progress";
+          const clone = document.getElementById("course-grid").cloneNode(true);
+          clone.querySelectorAll(".course-tile").forEach(function (c) { c.classList.remove("hidden"); });
+          modalBody.innerHTML = "<p style='margin-bottom:0.85rem;font-size:0.92rem;'><strong>BSCS-CF</strong> &bull; Year 2 Term 2 Enrolled Courses &amp; Completed Foundations</p>";
+          modalBody.appendChild(clone);
+        } else if (sectionKey === "gallery") {
+          modalHeading.textContent = "Documentation Gallery";
+          const clone = document.getElementById("gallery-grid").cloneNode(true);
+          clone.querySelectorAll(".doc-card").forEach(function (c) { c.classList.remove("hidden"); });
+          modalBody.innerHTML = "";
+          modalBody.appendChild(clone);
         }
+
+        modal.classList.add("open");
       }
+
+      document.querySelectorAll("[data-open-section]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          openSectionPopup(btn.getAttribute("data-open-section"));
+        });
+      });
+
+      modalTabBtns.forEach(function (tabBtn) {
+        tabBtn.addEventListener("click", function () {
+          openSectionPopup(tabBtn.getAttribute("data-modal-choice"));
+        });
+      });
 
       docCards.forEach(function (card) {
         card.addEventListener("click", function () {
@@ -1281,32 +1259,29 @@
           const title = card.getAttribute("data-title");
           const caption = card.getAttribute("data-caption");
 
-          if (lightbox && lightboxImg && lightboxTitle && lightboxCaption) {
-            lightboxImg.src = imgSrc;
-            lightboxImg.alt = title || "Documentation preview";
-            lightboxTitle.textContent = title || "";
-            lightboxCaption.textContent = caption || "";
-            lightbox.classList.add("open");
+          if (modal && modalHeading && modalBody) {
+            if (modalTabsWrap) modalTabsWrap.style.display = "none";
+            modalHeading.textContent = title || "Documentation";
+            modalBody.innerHTML =
+              '<img class="lightbox-full" src="' + imgSrc + '" alt="' + (title || "") + '" />' +
+              '<p style="font-family:\'EB Garamond\',serif;font-size:1.12rem;color:var(--ink-brown-muted);">' + (caption || "") + '</p>';
+            modal.classList.add("open");
           }
         });
       });
 
-      if (lightboxClose) {
-        lightboxClose.addEventListener("click", closeLightbox);
+      function closeModal() {
+        if (modal) modal.classList.remove("open");
       }
 
-      if (lightbox) {
-        lightbox.addEventListener("click", function (e) {
-          if (e.target === lightbox) {
-            closeLightbox();
-          }
+      if (modalClose) modalClose.addEventListener("click", closeModal);
+      if (modal) {
+        modal.addEventListener("click", function (e) {
+          if (e.target === modal) closeModal();
         });
       }
-
       document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape") {
-          closeLightbox();
-        }
+        if (e.key === "Escape") closeModal();
       });
     });
   </script>
